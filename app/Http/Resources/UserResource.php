@@ -21,6 +21,8 @@ class UserResource extends JsonResource
             'email' => $this->email,
             'role' => $this->role,
             'profile_photo_path' => config('app.url') . $this->profile_photo_path,
+            'created_at' => $this->created_at,
+            'updated_at' => $this->updated_at,
         ];
     }
 }
