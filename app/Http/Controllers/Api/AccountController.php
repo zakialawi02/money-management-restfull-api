@@ -36,7 +36,7 @@ class AccountController extends Controller
     public function show(String $account_id): JsonResponse
     {
         try {
-            $account = Account::findOrFail($account_id);
+            $account = Auth::user()->accounts()->findOrFail($account_id);
             return response()->json([
                 'success' => true,
                 'message' => 'Account details',
@@ -109,7 +109,7 @@ class AccountController extends Controller
         }
 
         try {
-            $account = Account::findOrFail($account_id);
+            $account = Auth::user()->accounts()->findOrFail($account_id);
             $account->update($request->all());
             return response()->json([
                 'success' => true,
@@ -132,7 +132,7 @@ class AccountController extends Controller
     public function destroy(String $account_id): JsonResponse
     {
         try {
-            $account = Account::with('users')->findOrFail($account_id);
+            $account = Auth::user()->accounts()->with('users')->findOrFail($account_id);
             $account->delete();
             return response()->json([
                 'success' => true,

@@ -11,7 +11,7 @@ Route::group(['prefix' => 'auth'], function () {
             'message' => 'Please Login [POST] /api/auth/login'
         ], 401);
     })->name('login');
-    Route::post('/login', [App\Http\Controllers\Api\AuthController::class, 'login']);
+    Route::post('/login', [App\Http\Controllers\Api\AuthController::class, 'login'])->middleware(['throttle:10,1']);
     Route::post('/register', [App\Http\Controllers\Api\AuthController::class, 'register'])->name('register');
     Route::post('/forgot-password', [App\Http\Controllers\Api\AuthController::class, 'passwordResetLink'])->middleware(['throttle:6,1'])->name('password.email');
     Route::get('reset-password/{token}', fn() => [

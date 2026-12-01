@@ -102,32 +102,17 @@ class AuthController extends Controller
             ], 422);
         }
 
-        $user = \App\Models\User::where('email', $request->email)->first();
-
-        if (!$user) {
-            return response()->json([
-                'success' => false,
-                'message' => 'User not found'
-            ], 404);
+        // The token is only delivered by email. The response is the same whether
+        // or not the address is registered, so it cannot be used to find accounts.
+        try {
+            Password::sendResetLink($request->only('email'));
+        } catch (\Throwable $th) {
+            report($th);
         }
-
-        $token = Str::random(60);
-
-        \DB::table('password_reset_tokens')->updateOrInsert(
-            ['email' => $user->email],
-            [
-                'email' => $user->email,
-                'token' => Hash::make($token),
-                'created_at' => now()
-            ]
-        );
-
-        $user->sendPasswordResetNotification($token);
 
         return response()->json([
             'success' => true,
-            'message' => 'Password reset link sent successfully',
-            'url_reset' => '/api/auth/reset-password/' . '?token=' . $token . '&email=' . $user->email
+            'message' => 'If the email is registered, a password reset link has been sent.',
         ], 200);
     }
 

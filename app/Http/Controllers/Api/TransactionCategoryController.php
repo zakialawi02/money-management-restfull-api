@@ -58,8 +58,16 @@ class TransactionCategoryController extends Controller
         }
     }
 
-    public function destroy(String $category_id): JsonResponse
+    public function destroy(Request $request, String $category_id): JsonResponse
     {
+        // Categories are shared by every user, so only an admin may delete one
+        if ($request->user()->role !== 'admin') {
+            return response()->json([
+                'success' => false,
+                'message' => 'Forbidden',
+            ], 403);
+        }
+
         try {
             $category = TransactionCategory::findOrFail($category_id);
             $category->delete();
