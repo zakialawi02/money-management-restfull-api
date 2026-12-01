@@ -93,7 +93,7 @@
 						}
 					],
 					"cookie": [],
-					"body": "{\n    \"success\": true,\n    \"message\": \"Registered successfully and logged in\",\n    \"token\": \"18|etUQXJpCLQnHjk1G7qQcVmC9dTZvfyY8DnpRj61Sd38fc84c\",\n    \"token_type\": \"Bearer\",\n    \"data\": {\n        \"id\": \"9d3c5f39-6f66-43c4-b89f-6d9bbf2fcea9\",\n        \"name\": \"John doe\",\n        \"username\": \"johndoe123\",\n        \"email\": \"john_doe@mail.com\",\n        \"role\": null,\n        \"profile_photo_path\": \"http://127.0.0.1:8000\"\n    }\n}"
+					"body": "{\n    \"success\": true,\n    \"message\": \"Registered successfully and logged in\",\n    \"token\": \"18|etUQXJpCLQnHjk1G7qQcVmC9dTZvfyY8DnpRj61Sd38fc84c\",\n    \"token_type\": \"Bearer\",\n    \"data\": {\n        \"id\": \"9d3c5f39-6f66-43c4-b89f-6d9bbf2fcea9\",\n        \"name\": \"John doe\",\n        \"username\": \"johndoe123\",\n        \"email\": \"john_doe@mail.com\",\n        \"role\": null,\n        \"profile_photo_path\": \"http://127.0.0.1:8000\",\n        \"created_at\": \"2024-10-20T17:17:52.000000Z\",\n        \"updated_at\": \"2024-10-20T17:17:52.000000Z\"\n    }\n}"
 				},
 				{
 					"name": "Error validation: input",
@@ -245,7 +245,8 @@
 						"auth",
 						"login"
 					]
-				}
+				},
+				"description": "Log in with `id_user` (email or username) and `password`.\n\nRate limits:\n- 10 requests per minute per IP on this route; more returns **429**.\n- After 5 failed attempts for the same `id_user` from the same IP, login is locked for about a minute and returns **401** with `\"message\": \"Too many login attempts. Please try again in 60 seconds.\"`."
 			},
 			"response": [
 				{
@@ -308,7 +309,7 @@
 						}
 					],
 					"cookie": [],
-					"body": "{\n    \"success\": true,\n    \"message\": \"Logged in\",\n    \"token\": \"20|9GHYOrgv67bJtYU65sjqklk9NkQPjzWs5B2HKBlxaf8c02de\",\n    \"token_type\": \"Bearer\",\n    \"data\": {\n        \"id\": \"9d3c62d8-f9a7-4f57-99a2-ee3f480b3be4\",\n        \"name\": \"John doe\",\n        \"username\": \"johndoe123\",\n        \"email\": \"john_doe@mail.com\",\n        \"role\": \"user\",\n        \"profile_photo_path\": \"http://127.0.0.1:8000/assets/img/profile/user.png\"\n    }\n}"
+					"body": "{\n    \"success\": true,\n    \"message\": \"Logged in\",\n    \"token\": \"20|9GHYOrgv67bJtYU65sjqklk9NkQPjzWs5B2HKBlxaf8c02de\",\n    \"token_type\": \"Bearer\",\n    \"data\": {\n        \"id\": \"9d3c62d8-f9a7-4f57-99a2-ee3f480b3be4\",\n        \"name\": \"John doe\",\n        \"username\": \"johndoe123\",\n        \"email\": \"john_doe@mail.com\",\n        \"role\": \"user\",\n        \"profile_photo_path\": \"http://127.0.0.1:8000/assets/img/profile/user.png\",\n        \"created_at\": \"2024-10-20T17:17:52.000000Z\",\n        \"updated_at\": \"2024-10-20T17:17:52.000000Z\"\n    }\n}"
 				},
 				{
 					"name": "Error validation: input",
@@ -428,6 +429,130 @@
 					],
 					"cookie": [],
 					"body": "{\n    \"success\": false,\n    \"message\": \"These credentials do not match our records.\"\n}"
+				},
+				{
+					"name": "Error: too many failed attempts",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"id_user\": \"johndoe123\",\r\n  \"password\": \"12345678\"\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/auth/login",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"login"
+							]
+						}
+					},
+					"status": "Unauthorized",
+					"code": 401,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Host",
+							"value": "127.0.0.1:8000"
+						},
+						{
+							"key": "Connection",
+							"value": "close"
+						},
+						{
+							"key": "X-Powered-By",
+							"value": "PHP/8.2.17"
+						},
+						{
+							"key": "Cache-Control",
+							"value": "no-cache, private"
+						},
+						{
+							"key": "Date",
+							"value": "Sun, 13 Oct 2024 13:48:42 GMT"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						},
+						{
+							"key": "Access-Control-Allow-Origin",
+							"value": "*"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"success\": false,\n    \"message\": \"Too many login attempts. Please try again in 60 seconds.\"\n}"
+				},
+				{
+					"name": "Error: too many requests",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"id_user\": \"johndoe123\",\r\n  \"password\": \"12345678\"\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/auth/login",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"login"
+							]
+						}
+					},
+					"status": "Too Many Requests",
+					"code": 429,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Host",
+							"value": "127.0.0.1:8000"
+						},
+						{
+							"key": "Connection",
+							"value": "close"
+						},
+						{
+							"key": "X-Powered-By",
+							"value": "PHP/8.2.17"
+						},
+						{
+							"key": "Cache-Control",
+							"value": "no-cache, private"
+						},
+						{
+							"key": "Date",
+							"value": "Sun, 13 Oct 2024 13:48:42 GMT"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						},
+						{
+							"key": "Access-Control-Allow-Origin",
+							"value": "*"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"message\": \"Too Many Attempts.\"\n}"
 				}
 			]
 		},
@@ -591,11 +716,12 @@
 						"auth",
 						"forgot-password"
 					]
-				}
+				},
+				"description": "Send a password reset link to the email address.\n\nThe reset token is only delivered by email; it is not returned in the response. The response is the same whether or not the email is registered, so it cannot be used to check which emails have an account.\n\nRate limit: 6 requests per minute."
 			},
 			"response": [
 				{
-					"name": "Success sent",
+					"name": "Success: link sent if the email is registered",
 					"originalRequest": {
 						"method": "POST",
 						"header": [],
@@ -662,7 +788,7 @@
 						}
 					],
 					"cookie": [],
-					"body": "{\n    \"success\": true,\n    \"message\": \"Password reset link sent successfully\",\n    \"url_reset\": \"/api/auth/reset-password/?token=KVQyh3lKRUSfOUITkI0vilIBxiReTueesFhQjAVloFOJebOfQKBDb3uYU2i2&email=john_doe@mail.com\"\n}"
+					"body": "{\n    \"success\": true,\n    \"message\": \"If the email is registered, a password reset link has been sent.\"\n}"
 				},
 				{
 					"name": "Error validation: input",
@@ -733,76 +859,6 @@
 					],
 					"cookie": [],
 					"body": "{\n    \"success\": false,\n    \"errors\": {\n        \"email\": [\n            \"The email field is required.\"\n        ]\n    }\n}"
-				},
-				{
-					"name": "Error: User not found",
-					"originalRequest": {
-						"method": "POST",
-						"header": [],
-						"body": {
-							"mode": "raw",
-							"raw": "{\r\n  \"email\": \"john_doe_wrong@mail.com\"\r\n}",
-							"options": {
-								"raw": {
-									"language": "json"
-								}
-							}
-						},
-						"url": {
-							"raw": "{{base_url}}/api/auth/forgot-password",
-							"host": [
-								"{{base_url}}"
-							],
-							"path": [
-								"api",
-								"auth",
-								"forgot-password"
-							]
-						}
-					},
-					"status": "Not Found",
-					"code": 404,
-					"_postman_previewlanguage": "json",
-					"header": [
-						{
-							"key": "Host",
-							"value": "127.0.0.1:8000"
-						},
-						{
-							"key": "Connection",
-							"value": "close"
-						},
-						{
-							"key": "X-Powered-By",
-							"value": "PHP/8.2.17"
-						},
-						{
-							"key": "Cache-Control",
-							"value": "no-cache, private"
-						},
-						{
-							"key": "Date",
-							"value": "Sun, 13 Oct 2024 13:56:45 GMT"
-						},
-						{
-							"key": "Content-Type",
-							"value": "application/json"
-						},
-						{
-							"key": "X-RateLimit-Limit",
-							"value": "6"
-						},
-						{
-							"key": "X-RateLimit-Remaining",
-							"value": "5"
-						},
-						{
-							"key": "Access-Control-Allow-Origin",
-							"value": "*"
-						}
-					],
-					"cookie": [],
-					"body": "{\n    \"success\": false,\n    \"message\": \"User not found\"\n}"
 				}
 			]
 		},
@@ -1261,39 +1317,41 @@
 				"method": "GET",
 				"header": [],
 				"url": {
-					"raw": "http://127.0.0.1:8000/api/auth/verify-email/:user_id?expires=:epochDate&amp;signature=",
-					"protocol": "http",
+					"raw": "{{base_url}}/api/auth/verify-email/:id/:hash?expires=&signature=",
 					"host": [
-						"127",
-						"0",
-						"0",
-						"1"
+						"{{base_url}}"
 					],
-					"port": "8000",
 					"path": [
 						"api",
 						"auth",
 						"verify-email",
-						":user_id"
+						":id",
+						":hash"
 					],
 					"query": [
 						{
 							"key": "expires",
-							"value": ":epochDate"
+							"value": ""
 						},
 						{
-							"key": "amp;signature",
+							"key": "signature",
 							"value": ""
 						}
 					],
 					"variable": [
 						{
-							"key": "user_id",
-							"value": ""
+							"key": "id",
+							"value": "",
+							"description": "User id from the verification link"
+						},
+						{
+							"key": "hash",
+							"value": "",
+							"description": "Hash from the verification link"
 						}
 					]
 				},
-				"description": "`/api/auth/verify-email/{id}/{hash}`"
+				"description": "Verify the user's email. Open the signed link from the verification email: `/api/auth/verify-email/{id}/{hash}?expires=...&signature=...`.\n\nRequires the user's Bearer token."
 			},
 			"response": [
 				{
@@ -1302,7 +1360,7 @@
 						"method": "GET",
 						"header": [],
 						"url": {
-							"raw": "http://127.0.0.1:8000/api/auth/verify-email/9d3c62d8-f9a7-4f57-99a2-ee3f480b3be4/1fc5fb4dc9d681a788507c56f81a31b1e484005a?expires=1728831933&amp;signature=63aaa79b3a1ed3b73b81a3dada3e027b8bbcc9c22052492f6341e9db8dd13ce8",
+							"raw": "http://127.0.0.1:8000/api/auth/verify-email/9d3c62d8-f9a7-4f57-99a2-ee3f480b3be4/1fc5fb4dc9d681a788507c56f81a31b1e484005a?expires=1728831933&signature=63aaa79b3a1ed3b73b81a3dada3e027b8bbcc9c22052492f6341e9db8dd13ce8",
 							"protocol": "http",
 							"host": [
 								"127",
@@ -1324,7 +1382,7 @@
 									"value": "1728831933"
 								},
 								{
-									"key": "amp;signature",
+									"key": "signature",
 									"value": "63aaa79b3a1ed3b73b81a3dada3e027b8bbcc9c22052492f6341e9db8dd13ce8"
 								}
 							]
@@ -1380,7 +1438,7 @@
 						"method": "GET",
 						"header": [],
 						"url": {
-							"raw": "http://127.0.0.1:8000/api/auth/verify-email/9d3c62d8-f9a7-4f57-99a2-ee3f480b3be4/1fc5fb4dc9d681a788507c56f81a31b1e484005a?expires=1728831933&amp;signature=63aaa79b3a1ed3b73b81a3dada3e027b8bbcc9c22052492f6341e9db8dd13ce8",
+							"raw": "http://127.0.0.1:8000/api/auth/verify-email/9d3c62d8-f9a7-4f57-99a2-ee3f480b3be4/1fc5fb4dc9d681a788507c56f81a31b1e484005a?expires=1728831933&signature=63aaa79b3a1ed3b73b81a3dada3e027b8bbcc9c22052492f6341e9db8dd13ce8",
 							"protocol": "http",
 							"host": [
 								"127",
@@ -1402,7 +1460,7 @@
 									"value": "1728831933"
 								},
 								{
-									"key": "amp;signature",
+									"key": "signature",
 									"value": "63aaa79b3a1ed3b73b81a3dada3e027b8bbcc9c22052492f6341e9db8dd13ce8"
 								}
 							]
@@ -1533,7 +1591,7 @@
 						}
 					],
 					"cookie": [],
-					"body": "{\n    \"id\": \"9d3c62d8-f9a7-4f57-99a2-ee3f480b3be4\",\n    \"name\": \"John doe\",\n    \"username\": \"johndoe123\",\n    \"email\": \"john_doe@mail.com\",\n    \"email_verified_at\": \"2024-10-13T14:12:08.000000Z\",\n    \"profile_photo_path\": \"/assets/img/profile/user.png\",\n    \"role\": \"user\",\n    \"created_at\": \"2024-10-13T13:40:19.000000Z\",\n    \"updated_at\": \"2024-10-13T14:12:08.000000Z\",\n    \"deleted_at\": null\n}"
+					"body": "{\n    \"success\": true,\n    \"message\": \"User details\",\n    \"data\": {\n        \"id\": \"9d3c62d8-f9a7-4f57-99a2-ee3f480b3be4\",\n        \"name\": \"John doe\",\n        \"username\": \"johndoe123\",\n        \"email\": \"john_doe@mail.com\",\n        \"role\": \"user\",\n        \"profile_photo_path\": \"http://127.0.0.1:8000/assets/img/profile/user.png\",\n        \"created_at\": \"2024-10-13T13:40:19.000000Z\",\n        \"updated_at\": \"2024-10-13T14:12:08.000000Z\"\n    }\n}"
 				},
 				{
 					"name": "Error: no auth token",
@@ -1622,7 +1680,8 @@
 						"v1",
 						"users"
 					]
-				}
+				},
+				"description": "List all users. **Admin only**: other users get **403**."
 			},
 			"response": [
 				{
@@ -1737,7 +1796,64 @@
 						}
 					],
 					"cookie": [],
-					"body": "{\n    \"success\": true,\n    \"message\": \"List of all users\",\n    \"data\": [\n        {\n            \"id\": \"14beaa9b-37e3-4cfc-ab45-548dd0dc50ac\",\n            \"name\": \"Admin User\",\n            \"username\": \"admin\",\n            \"email\": \"admin@mail.com\",\n            \"role\": \"admin\",\n            \"profile_photo_path\": \"http://localhost:8000/assets/img/profile/admin.png\"\n        },\n        {\n            \"id\": \"5c896ca1-03c6-42c9-9740-ad9bc43bce62\",\n            \"name\": \"Regular User\",\n            \"username\": \"user\",\n            \"email\": \"user@mail.com\",\n            \"role\": \"user\",\n            \"profile_photo_path\": \"http://localhost:8000/assets/img/profile/user.png\"\n        },\n        {\n            \"id\": \"9795f37d-efcf-4cbe-b502-f7bf808aed69\",\n            \"name\": \"Writer User\",\n            \"username\": \"writer\",\n            \"email\": \"writer@mail.com\",\n            \"role\": \"writer\",\n            \"profile_photo_path\": \"http://localhost:8000/assets/img/profile/writer.png\"\n        }\n    ]\n}"
+					"body": "{\n    \"success\": true,\n    \"message\": \"List of all users\",\n    \"data\": [\n        {\n            \"id\": \"14beaa9b-37e3-4cfc-ab45-548dd0dc50ac\",\n            \"name\": \"Admin User\",\n            \"username\": \"admin\",\n            \"email\": \"admin@mail.com\",\n            \"role\": \"admin\",\n            \"profile_photo_path\": \"http://localhost:8000/assets/img/profile/admin.png\",\n            \"created_at\": \"2024-10-20T17:17:52.000000Z\",\n            \"updated_at\": \"2024-10-20T17:17:52.000000Z\"\n        },\n        {\n            \"id\": \"5c896ca1-03c6-42c9-9740-ad9bc43bce62\",\n            \"name\": \"Regular User\",\n            \"username\": \"user\",\n            \"email\": \"user@mail.com\",\n            \"role\": \"user\",\n            \"profile_photo_path\": \"http://localhost:8000/assets/img/profile/user.png\",\n            \"created_at\": \"2024-10-20T17:17:52.000000Z\",\n            \"updated_at\": \"2024-10-20T17:17:52.000000Z\"\n        },\n        {\n            \"id\": \"9795f37d-efcf-4cbe-b502-f7bf808aed69\",\n            \"name\": \"Writer User\",\n            \"username\": \"writer\",\n            \"email\": \"writer@mail.com\",\n            \"role\": \"writer\",\n            \"profile_photo_path\": \"http://localhost:8000/assets/img/profile/writer.png\",\n            \"created_at\": \"2024-10-20T17:17:52.000000Z\",\n            \"updated_at\": \"2024-10-20T17:17:52.000000Z\"\n        }\n    ]\n}"
+				},
+				{
+					"name": "Error: not an admin",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": []
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/users",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"users"
+							]
+						}
+					},
+					"status": "Forbidden",
+					"code": 403,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Host",
+							"value": "127.0.0.1:8000"
+						},
+						{
+							"key": "Connection",
+							"value": "close"
+						},
+						{
+							"key": "X-Powered-By",
+							"value": "PHP/8.2.17"
+						},
+						{
+							"key": "Cache-Control",
+							"value": "no-cache, private"
+						},
+						{
+							"key": "Date",
+							"value": "Sun, 13 Oct 2024 14:16:30 GMT"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						},
+						{
+							"key": "Access-Control-Allow-Origin",
+							"value": "*"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"success\": false,\n    \"message\": \"Forbidden\"\n}"
 				}
 			]
 		},
@@ -1773,9 +1889,47 @@
 							"value": "d0456b29-2729-4c96-9d87-48253c1e9c97"
 						}
 					]
-				}
+				},
+				"description": "Show a user. A user can only see their own profile; an admin can see anyone. Otherwise **403**."
 			},
-			"response": []
+			"response": [
+				{
+					"name": "Error: Forbidden",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/v1/users/:id_user",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"users",
+								":id_user"
+							],
+							"variable": [
+								{
+									"key": "id_user",
+									"value": "d0456b29-2729-4c96-9d87-48253c1e9c97"
+								}
+							]
+						}
+					},
+					"status": "Forbidden",
+					"code": 403,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"success\": false,\n    \"message\": \"Forbidden\"\n}"
+				}
+			]
 		},
 		{
 			"name": "Get account",
@@ -1875,7 +2029,8 @@
 							"description": "id account"
 						}
 					]
-				}
+				},
+				"description": "Show an account the logged-in user belongs to; any other account returns **404**."
 			},
 			"response": []
 		},
@@ -1913,9 +2068,49 @@
 						"v1",
 						"accounts"
 					]
-				}
+				},
+				"description": "Create an account. `balance` (optional, default 0) is the opening balance; after that the balance only changes through transactions."
 			},
-			"response": []
+			"response": [
+				{
+					"name": "Success: account created",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"name\": \"Tabungan\",\r\n    \"balance\": 1000000,\r\n    \"description\": \"Tabungan untuk masa depan\"\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/accounts",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"accounts"
+							]
+						}
+					},
+					"status": "Created",
+					"code": 201,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"success\": true,\n    \"message\": \"Account created successfully\",\n    \"data\": {\n        \"id\": \"01janf43gzs3d2y241r5pr84cp\",\n        \"name\": \"Pocket 1\",\n        \"balance\": 1000000,\n        \"description\": \"Tabungan Hidup\",\n        \"users\": [\n            {\n                \"id\": \"9d3c62d8-f9a7-4f57-99a2-ee3f480b3be4\",\n                \"name\": \"John doe\",\n                \"username\": \"johndoe123\",\n                \"email\": \"john_doe@mail.com\",\n                \"role\": \"user\",\n                \"profile_photo_path\": \"http://127.0.0.1:8000/assets/img/profile/user.png\",\n                \"created_at\": \"2024-10-20T17:17:52.000000Z\",\n                \"updated_at\": \"2024-10-20T17:17:52.000000Z\"\n            }\n        ],\n        \"created_at\": \"2024-10-20T17:20:43.000000Z\",\n        \"updated_at\": \"2024-10-20T17:20:43.000000Z\"\n    }\n}"
+				}
+			]
 		},
 		{
 			"name": "Update account",
@@ -1958,7 +2153,8 @@
 							"value": "01k0ee6zb7eeze4pyfrgv4e8w9"
 						}
 					]
-				}
+				},
+				"description": "Update `name` and `description` of an account the logged-in user belongs to (any other account returns **404**). `balance` cannot be changed here: it follows from the opening balance and the transactions."
 			},
 			"response": []
 		},
@@ -2003,7 +2199,8 @@
 							"value": "01k0ee70hkzzpfbbjjq0hfj8f6"
 						}
 					]
-				}
+				},
+				"description": "Delete an account the logged-in user belongs to; any other account returns **404**."
 			},
 			"response": []
 		},
@@ -2128,9 +2325,56 @@
 							"value": "01ja5svhfhskdn7hzf3tcxy5rv"
 						}
 					]
-				}
+				},
+				"description": "Delete a transaction category. Categories are shared by every user, so this is **admin only**: other users get **403**."
 			},
-			"response": []
+			"response": [
+				{
+					"name": "Error: Forbidden",
+					"originalRequest": {
+						"method": "DELETE",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/transactions_category/:id",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"transactions_category",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "01ja5svhfhskdn7hzf3tcxy5rv"
+								}
+							]
+						}
+					},
+					"status": "Forbidden",
+					"code": 403,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"success\": false,\n    \"message\": \"Forbidden\"\n}"
+				}
+			]
 		},
 		{
 			"name": "Get transactions",
@@ -2190,7 +2434,8 @@
 							"description": "optional"
 						}
 					]
-				}
+				},
+				"description": "List the transactions of an account the logged-in user belongs to (any other account returns **404**).\n\nQuery: `account_id` (required), `date` (`YYYY-MM`, optional), `type` (`income`/`expense`, optional), `transactions_category_id` (optional)."
 			},
 			"response": [
 				{
@@ -2312,7 +2557,8 @@
 						"v1",
 						"transactions"
 					]
-				}
+				},
+				"description": "Create an income or expense transaction.\n\n- `date` is optional (`YYYY-MM-DD`, default today) and may be in the past.\n- `description` is optional.\n- The account's running balance is recomputed in date order, so a back-dated transaction also corrects the `ending_balance` of every later transaction and the account `balance`."
 			},
 			"response": [
 				{
@@ -2420,7 +2666,8 @@
 							"value": "01k0efvtbk1d1ybtmvbqvw7gx6"
 						}
 					]
-				}
+				},
+				"description": "Delete a transaction. The account's running balance is recomputed, so the `ending_balance` of every later transaction and the account `balance` stay correct. Deleting the same transaction again returns **404**."
 			},
 			"response": [
 				{
@@ -2580,7 +2827,7 @@
 				"header": [],
 				"body": {
 					"mode": "raw",
-					"raw": "{\r\n  \"user_id\": \"e93333ae-f996-4f96-8c4a-d6acd9d43dea\",\r\n  \"account_id\": \"01janf43gzs3d2y241r5pr84cp\",\r\n  \"date\": \"2025-01\"\r\n}\r\n",
+					"raw": "{\r\n  \"account_id\": \"01janf43gzs3d2y241r5pr84cp\",\r\n  \"date\": \"2025-01\"\r\n}\r\n",
 					"options": {
 						"raw": {
 							"language": "json"
@@ -2597,7 +2844,8 @@
 						"v1",
 						"get-streams-url"
 					]
-				}
+				},
+				"description": "Create a public share link for an account's monthly report.\n\n- `account_id` (required): an account the logged-in user belongs to; any other account returns **404**.\n- `date` (optional, `YYYY-MM`): the month of the report. Without it the report shows the current month.\n\nThe owner is taken from the login session (a `user_id` in the body is ignored). The link is valid for 7 days (`expires_at`). Use `encryptedUrl` with `GET /api/v1/stream-report/{encryptedUrl}`."
 			},
 			"response": [
 				{
@@ -2607,7 +2855,7 @@
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n  \"user_id\": \"e93333ae-f996-4f96-8c4a-d6acd9d43dea\",\r\n  \"account_id\": \"01janf43gzs3d2y241r5pr84cp\",\r\n  \"date\": \"2025-01\"\r\n}\r\n",
+							"raw": "{\r\n  \"account_id\": \"01janf43gzs3d2y241r5pr84cp\",\r\n  \"date\": \"2025-01\"\r\n}\r\n",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -2660,7 +2908,131 @@
 						}
 					],
 					"cookie": [],
-					"body": "{\n    \"success\": true,\n    \"message\": \"Encrypted URL generated successfully\",\n    \"data\": {\n        \"encryptedUrl\": \"eyJpdiI6ImZ0OUxJcENxL2k0MDU2eUJvT016RlE9PSIsInZhbHVlIjoiYWRnaTl0VVprNHRpWlJwd0NucEdKNkh1MmhwY2c1NStwSFVKK1IySkgxa2NXWjhXUmY1eDVBVG5tWnJmK2w5M0hSekJXYysvcVpqbzBDU3lxVUI2aU1LclpvakpVdTA3T1cvaWpFODB6UmdUSFR5VG8rMytUK1BRc3dXT3E1bUpyRkZ0MUMveGw3dDZFbnRiMGhZclUwQ0o1ZkdlRGxVYXJDMURlQ3NuK2Q0PSIsIm1hYyI6IjMxOGRmZDk4MjhjMDBmNWJmYjM1OTE4YzcyYjRjZDZkOWM4ZWVjNTY1Yjk5N2JmY2QwZjc2ZDEwN2Q3OWUwODkiLCJ0YWciOiIifQ==\"\n    }\n}"
+					"body": "{\n    \"success\": true,\n    \"message\": \"Encrypted URL generated successfully\",\n    \"data\": {\n        \"encryptedUrl\": \"eyJpdiI6ImZ0OUxJcENxL2k0MDU2eUJvT016RlE9PSIsInZhbHVlIjoiYWRnaTl0VVprNHRpWlJwd0NucEdKNkh1MmhwY2c1NStwSFVKK1IySkgxa2NXWjhXUmY1eDVBVG5tWnJmK2w5M0hSekJXYysvcVpqbzBDU3lxVUI2aU1LclpvakpVdTA3T1cvaWpFODB6UmdUSFR5VG8rMytUK1BRc3dXT3E1bUpyRkZ0MUMveGw3dDZFbnRiMGhZclUwQ0o1ZkdlRGxVYXJDMURlQ3NuK2Q0PSIsIm1hYyI6IjMxOGRmZDk4MjhjMDBmNWJmYjM1OTE4YzcyYjRjZDZkOWM4ZWVjNTY1Yjk5N2JmY2QwZjc2ZDEwN2Q3OWUwODkiLCJ0YWciOiIifQ==\",\n        \"expires_at\": \"2025-01-24T14:31:24+00:00\"\n    }\n}"
+				},
+				{
+					"name": "Error: validation",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"date\": \"2025-01\"\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/get-streams-url",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"get-streams-url"
+							]
+						}
+					},
+					"status": "Bad Request",
+					"code": 400,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Host",
+							"value": "127.0.0.1:8000"
+						},
+						{
+							"key": "Connection",
+							"value": "close"
+						},
+						{
+							"key": "X-Powered-By",
+							"value": "PHP/8.2.17"
+						},
+						{
+							"key": "Cache-Control",
+							"value": "no-cache, private"
+						},
+						{
+							"key": "Date",
+							"value": "Thu, 17 Jul 2025 14:27:58 GMT"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						},
+						{
+							"key": "Vary",
+							"value": "Origin"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"success\": false,\n    \"message\": \"Validation errors\",\n    \"errors\": {\n        \"account_id\": [\n            \"The account id field is required.\"\n        ]\n    }\n}"
+				},
+				{
+					"name": "Error: account not found or not yours",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"account_id\": \"01janf43gzs3d2y241r5pr84cp\",\r\n  \"date\": \"2025-01\"\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/get-streams-url",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"get-streams-url"
+							]
+						}
+					},
+					"status": "Not Found",
+					"code": 404,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Host",
+							"value": "127.0.0.1:8000"
+						},
+						{
+							"key": "Connection",
+							"value": "close"
+						},
+						{
+							"key": "X-Powered-By",
+							"value": "PHP/8.2.17"
+						},
+						{
+							"key": "Cache-Control",
+							"value": "no-cache, private"
+						},
+						{
+							"key": "Date",
+							"value": "Thu, 17 Jul 2025 14:27:58 GMT"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						},
+						{
+							"key": "Vary",
+							"value": "Origin"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"success\": false,\n    \"message\": \"Account not found\"\n}"
 				}
 			]
 		},
@@ -2682,15 +3054,6 @@
 				},
 				"method": "GET",
 				"header": [],
-				"body": {
-					"mode": "raw",
-					"raw": "{\r\n  \"user_id\": \"e93333ae-f996-4f96-8c4a-d6acd9d43dea\",\r\n  \"account_id\": \"01janf43gzs3d2y241r5pr84cp\",\r\n  \"date\": \"2025-01\"\r\n}\r\n",
-					"options": {
-						"raw": {
-							"language": "json"
-						}
-					}
-				},
 				"url": {
 					"raw": "{{base_url}}/api/v1/stream-report/:encryptedUrl",
 					"host": [
@@ -2709,7 +3072,8 @@
 							"description": "Generate url before in '/api/v1/get-streams-url'"
 						}
 					]
-				}
+				},
+				"description": "Public monthly report for a share link from `POST /api/v1/get-streams-url`. No login needed.\n\n- `data.date` is the reported month as `YYYY-MM`.\n- `data.total_amount.balance_end` is the account balance at the **end of the reported month**. `data.account.balance` is the balance today, so do not use it as the month's balance.\n\nAn invalid or expired link, or one whose account no longer belongs to the user who shared it, returns **404**."
 			},
 			"response": [
 				{
@@ -2717,15 +3081,6 @@
 					"originalRequest": {
 						"method": "GET",
 						"header": [],
-						"body": {
-							"mode": "raw",
-							"raw": "{\r\n  \"user_id\": \"e93333ae-f996-4f96-8c4a-d6acd9d43dea\",\r\n  \"account_id\": \"01janf43gzs3d2y241r5pr84cp\",\r\n  \"date\": \"2025-01\"\r\n}\r\n",
-							"options": {
-								"raw": {
-									"language": "json"
-								}
-							}
-						},
 						"url": {
 							"raw": "{{base_url}}/api/v1/stream-report/:encryptedUrl",
 							"host": [
@@ -2780,7 +3135,68 @@
 						}
 					],
 					"cookie": [],
-					"body": "{\n    \"success\": true,\n    \"message\": \"Stream report\",\n    \"data\": {\n        \"date\": \"2025-01-17T14:31:24.000000Z\",\n        \"user\": {\n            \"id\": \"e93333ae-f996-4f96-8c4a-d6acd9d43dea\",\n            \"name\": \"Admin User\",\n            \"username\": \"admin\",\n            \"email\": \"admin@mail.com\",\n            \"email_verified_at\": \"2024-10-20T17:17:52.000000Z\",\n            \"profile_photo_path\": \"/assets/img/profile/admin.png\",\n            \"role\": \"admin\",\n            \"created_at\": \"2024-10-20T17:17:52.000000Z\",\n            \"updated_at\": \"2024-10-20T17:17:52.000000Z\",\n            \"deleted_at\": null\n        },\n        \"account\": {\n            \"id\": \"01janf43gzs3d2y241r5pr84cp\",\n            \"name\": \"Pocket 1\",\n            \"balance\": -2483914,\n            \"description\": \"Tabungan Hidup\",\n            \"created_at\": \"2024-10-20T17:20:43.000000Z\",\n            \"updated_at\": \"2025-07-17T14:09:26.000000Z\"\n        },\n        \"total_amount\": {\n            \"income\": 6200000,\n            \"expense\": 4721000,\n            \"total\": 1479000\n        },\n        \"transactions\": [\n            {\n                \"id\": \"01jjy98x7xtv2b26zdxyxajbvq\",\n                \"date\": \"2025-01-31T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 15000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                \"created_at\": \"2025-01-31T20:37:13.000000Z\",\n                \"updated_at\": \"2025-01-31T20:37:13.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                    \"name\": \"Makanan/Minuman/Snack\",\n                    \"description\": \"Makanan, Minum, Snack\",\n                    \"color\": \"#C2E9BD\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jjxbhv3vp3cay2jcf2dvt2d9\",\n                \"date\": \"2025-01-31T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 15000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                \"created_at\": \"2025-01-31T11:57:48.000000Z\",\n                \"updated_at\": \"2025-01-31T11:57:48.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                    \"name\": \"Makanan/Minuman/Snack\",\n                    \"description\": \"Makanan, Minum, Snack\",\n                    \"color\": \"#C2E9BD\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jjvj5an42tpwzg8y85180mny\",\n                \"date\": \"2025-01-30T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 15000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                \"created_at\": \"2025-01-30T19:14:50.000000Z\",\n                \"updated_at\": \"2025-01-30T19:14:50.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                    \"name\": \"Makanan/Minuman/Snack\",\n                    \"description\": \"Makanan, Minum, Snack\",\n                    \"color\": \"#C2E9BD\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jjvbsspze7kqxz4m0sz8pz25\",\n                \"date\": \"2025-01-30T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 29000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                \"created_at\": \"2025-01-30T17:23:40.000000Z\",\n                \"updated_at\": \"2025-01-30T17:23:40.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                    \"name\": \"Makanan/Minuman/Snack\",\n                    \"description\": \"Makanan, Minum, Snack\",\n                    \"color\": \"#C2E9BD\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jjtwdn2ns44ad9g52mxdy1cb\",\n                \"date\": \"2025-01-30T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 6200000,\n                \"type\": \"income\",\n                \"transactions_category_id\": \"01janeyxqq2ta0pnz1eh6395jb\",\n                \"created_at\": \"2025-01-30T12:54:54.000000Z\",\n                \"updated_at\": \"2025-01-30T12:54:54.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyxqq2ta0pnz1eh6395jb\",\n                    \"name\": \"Uang Masuk\",\n                    \"description\": \"Uang masuk ke rekening\",\n                    \"color\": \"#00CC06\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jjtvc8m0qqb8qm8fr55v14q3\",\n                \"date\": \"2025-01-30T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 20000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                \"created_at\": \"2025-01-30T12:36:40.000000Z\",\n                \"updated_at\": \"2025-01-30T12:36:40.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                    \"name\": \"Makanan/Minuman/Snack\",\n                    \"description\": \"Makanan, Minum, Snack\",\n                    \"color\": \"#C2E9BD\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jjs24m995ahbafhtdjfe5vnb\",\n                \"date\": \"2025-01-29T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 25000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                \"created_at\": \"2025-01-29T19:56:21.000000Z\",\n                \"updated_at\": \"2025-01-29T19:56:21.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                    \"name\": \"Makanan/Minuman/Snack\",\n                    \"description\": \"Makanan, Minum, Snack\",\n                    \"color\": \"#C2E9BD\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jjs246vae69358n206xar2dw\",\n                \"date\": \"2025-01-29T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 30000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                \"created_at\": \"2025-01-29T19:56:07.000000Z\",\n                \"updated_at\": \"2025-01-29T19:56:07.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                    \"name\": \"Makanan/Minuman/Snack\",\n                    \"description\": \"Makanan, Minum, Snack\",\n                    \"color\": \"#C2E9BD\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jjs23xfp3fcep88cr4bewcgj\",\n                \"date\": \"2025-01-29T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 23000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                \"created_at\": \"2025-01-29T19:55:57.000000Z\",\n                \"updated_at\": \"2025-01-29T19:55:57.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                    \"name\": \"Makanan/Minuman/Snack\",\n                    \"description\": \"Makanan, Minum, Snack\",\n                    \"color\": \"#C2E9BD\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jjp40j5nsy98ayt4f5hwyt4x\",\n                \"date\": \"2025-01-28T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 19000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                \"created_at\": \"2025-01-28T16:31:21.000000Z\",\n                \"updated_at\": \"2025-01-28T16:31:21.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                    \"name\": \"Makanan/Minuman/Snack\",\n                    \"description\": \"Makanan, Minum, Snack\",\n                    \"color\": \"#C2E9BD\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jjnp9xf3faz3mmgx851gk4sp\",\n                \"date\": \"2025-01-28T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 15000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                \"created_at\": \"2025-01-28T12:31:48.000000Z\",\n                \"updated_at\": \"2025-01-28T12:31:48.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                    \"name\": \"Makanan/Minuman/Snack\",\n                    \"description\": \"Makanan, Minum, Snack\",\n                    \"color\": \"#C2E9BD\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jjmww6fvr4404rj6qqgcdj0k\",\n                \"date\": \"2025-01-28T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 12000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                \"created_at\": \"2025-01-28T05:07:24.000000Z\",\n                \"updated_at\": \"2025-01-28T05:07:24.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                    \"name\": \"Makanan/Minuman/Snack\",\n                    \"description\": \"Makanan, Minum, Snack\",\n                    \"color\": \"#C2E9BD\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jjmt7964nawp1szvmzw1mm4r\",\n                \"date\": \"2025-01-28T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 50000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyxy57pbbacg036x7b5pw\",\n                \"created_at\": \"2025-01-28T04:21:01.000000Z\",\n                \"updated_at\": \"2025-01-28T04:21:01.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyxy57pbbacg036x7b5pw\",\n                    \"name\": \"Transportasi\",\n                    \"description\": \"Transportasi\",\n                    \"color\": \"#F0E131\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jjhpr06m6b5mawevgh2g02af\",\n                \"date\": \"2025-01-26T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 14000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                \"created_at\": \"2025-01-26T23:22:31.000000Z\",\n                \"updated_at\": \"2025-01-26T23:22:31.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                    \"name\": \"Makanan/Minuman/Snack\",\n                    \"description\": \"Makanan, Minum, Snack\",\n                    \"color\": \"#C2E9BD\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jjhpqq4171en0wcejhdfnt36\",\n                \"date\": \"2025-01-26T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 25000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyyp3h87080a70r6yna5a\",\n                \"created_at\": \"2025-01-26T23:22:22.000000Z\",\n                \"updated_at\": \"2025-01-26T23:22:22.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyyp3h87080a70r6yna5a\",\n                    \"name\": \"Hiburan\",\n                    \"description\": \"Hiburan\",\n                    \"color\": \"#0BF0C8\",\n                    \"created_at\": \"2024-10-20T17:17:54.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:54.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jjh4aadya13nyp7xthbh5v0a\",\n                \"date\": \"2025-01-26T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 20000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyy7k87htadysxfgwdepm\",\n                \"created_at\": \"2025-01-26T18:00:29.000000Z\",\n                \"updated_at\": \"2025-01-26T18:00:29.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyy7k87htadysxfgwdepm\",\n                    \"name\": \"Pulsa\",\n                    \"description\": \"Pulsa\",\n                    \"color\": \"#90A8F0\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jjgk4h8smhvyp4jmskepgzen\",\n                \"date\": \"2025-01-26T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 15000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                \"created_at\": \"2025-01-26T13:00:13.000000Z\",\n                \"updated_at\": \"2025-01-26T13:00:13.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                    \"name\": \"Makanan/Minuman/Snack\",\n                    \"description\": \"Makanan, Minum, Snack\",\n                    \"color\": \"#C2E9BD\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jjgk46ra6rwq9vqmc2x9vc35\",\n                \"date\": \"2025-01-26T00:00:00.000000Z\",\n                \"description\": \"Potong rambut\",\n                \"amount\": 20000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyzeth7z87kax0v72ebw1\",\n                \"created_at\": \"2025-01-26T13:00:03.000000Z\",\n                \"updated_at\": \"2025-01-26T13:00:03.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyzeth7z87kax0v72ebw1\",\n                    \"name\": \"Lainnya\",\n                    \"description\": \"Pengeluaran lain-lain\",\n                    \"color\": \"#CDBDA9\",\n                    \"created_at\": \"2024-10-20T17:17:55.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:55.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jjgk3bdvg2chjmrmeb1yasp9\",\n                \"date\": \"2025-01-26T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 97000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyyt2g15jg0vba8md0rhf\",\n                \"created_at\": \"2025-01-26T12:59:35.000000Z\",\n                \"updated_at\": \"2025-01-26T12:59:35.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyyt2g15jg0vba8md0rhf\",\n                    \"name\": \"Belanja\",\n                    \"description\": \"Belanja\",\n                    \"color\": \"#007CF0\",\n                    \"created_at\": \"2024-10-20T17:17:54.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:54.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jje3rt8dpfrv2pn413ychykv\",\n                \"date\": \"2025-01-25T00:00:00.000000Z\",\n                \"description\": \"Tiket keteta SBY-JKT\",\n                \"amount\": 427000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyybmjeg70ywpq1qj6wfa\",\n                \"created_at\": \"2025-01-25T13:53:12.000000Z\",\n                \"updated_at\": \"2025-01-25T13:53:12.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyybmjeg70ywpq1qj6wfa\",\n                    \"name\": \"Pembayaran\",\n                    \"description\": \"Pembayaran\",\n                    \"color\": \"#C71CF0\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jjdfp9aqhjppcr73cew3gs92\",\n                \"date\": \"2025-01-25T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 15000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyxy57pbbacg036x7b5pw\",\n                \"created_at\": \"2025-01-25T08:02:17.000000Z\",\n                \"updated_at\": \"2025-01-25T08:02:17.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyxy57pbbacg036x7b5pw\",\n                    \"name\": \"Transportasi\",\n                    \"description\": \"Transportasi\",\n                    \"color\": \"#F0E131\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jjbw5q52279g8x8pgzvk0x88\",\n                \"date\": \"2025-01-24T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 44000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyxy57pbbacg036x7b5pw\",\n                \"created_at\": \"2025-01-24T17:01:57.000000Z\",\n                \"updated_at\": \"2025-01-24T17:01:57.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyxy57pbbacg036x7b5pw\",\n                    \"name\": \"Transportasi\",\n                    \"description\": \"Transportasi\",\n                    \"color\": \"#F0E131\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jjbe42syjthw7p7t2sabkrwx\",\n                \"date\": \"2025-01-24T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 25000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                \"created_at\": \"2025-01-24T12:56:23.000000Z\",\n                \"updated_at\": \"2025-01-24T12:56:23.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                    \"name\": \"Makanan/Minuman/Snack\",\n                    \"description\": \"Makanan, Minum, Snack\",\n                    \"color\": \"#C2E9BD\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jjb9sqck0sfwwst0h49983x0\",\n                \"date\": \"2025-01-23T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 24000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyyzaj9spc0c5csgcdpe0\",\n                \"created_at\": \"2025-01-24T11:40:50.000000Z\",\n                \"updated_at\": \"2025-01-24T11:40:50.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyyzaj9spc0c5csgcdpe0\",\n                    \"name\": \"Laundry\",\n                    \"description\": \"Laundry\",\n                    \"color\": \"#F06EBA\",\n                    \"created_at\": \"2024-10-20T17:17:54.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:54.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jj9adjrt9chyqtmva430vt34\",\n                \"date\": \"2025-01-23T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 13000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                \"created_at\": \"2025-01-23T17:13:12.000000Z\",\n                \"updated_at\": \"2025-01-23T17:13:12.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                    \"name\": \"Makanan/Minuman/Snack\",\n                    \"description\": \"Makanan, Minum, Snack\",\n                    \"color\": \"#C2E9BD\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jj96yw6zt3kvdj1nbey426gd\",\n                \"date\": \"2025-01-23T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 35000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                \"created_at\": \"2025-01-23T16:12:44.000000Z\",\n                \"updated_at\": \"2025-01-23T16:12:44.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                    \"name\": \"Makanan/Minuman/Snack\",\n                    \"description\": \"Makanan, Minum, Snack\",\n                    \"color\": \"#C2E9BD\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jj8t687zcgn8bx3qtzhtkda6\",\n                \"date\": \"2025-01-23T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 25000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                \"created_at\": \"2025-01-23T12:29:34.000000Z\",\n                \"updated_at\": \"2025-01-23T12:29:34.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                    \"name\": \"Makanan/Minuman/Snack\",\n                    \"description\": \"Makanan, Minum, Snack\",\n                    \"color\": \"#C2E9BD\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jj8671f2m538360dqs5137s6\",\n                \"date\": \"2025-01-23T00:00:00.000000Z\",\n                \"description\": \"Parfum\",\n                \"amount\": 120000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyybmjeg70ywpq1qj6wfa\",\n                \"created_at\": \"2025-01-23T06:40:29.000000Z\",\n                \"updated_at\": \"2025-01-23T06:40:29.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyybmjeg70ywpq1qj6wfa\",\n                    \"name\": \"Pembayaran\",\n                    \"description\": \"Pembayaran\",\n                    \"color\": \"#C71CF0\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jj6kskn3nd3makg49b644jez\",\n                \"date\": \"2025-01-22T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 13000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                \"created_at\": \"2025-01-22T15:59:20.000000Z\",\n                \"updated_at\": \"2025-01-22T15:59:20.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                    \"name\": \"Makanan/Minuman/Snack\",\n                    \"description\": \"Makanan, Minum, Snack\",\n                    \"color\": \"#C2E9BD\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jj45bst2j2s2zz3dca9zy28x\",\n                \"date\": \"2025-01-21T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 26000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                \"created_at\": \"2025-01-21T17:08:38.000000Z\",\n                \"updated_at\": \"2025-01-21T17:08:38.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                    \"name\": \"Makanan/Minuman/Snack\",\n                    \"description\": \"Makanan, Minum, Snack\",\n                    \"color\": \"#C2E9BD\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jj3n7acc89gq6csab3gf4432\",\n                \"date\": \"2025-01-21T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 15000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                \"created_at\": \"2025-01-21T12:26:34.000000Z\",\n                \"updated_at\": \"2025-01-21T12:26:34.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                    \"name\": \"Makanan/Minuman/Snack\",\n                    \"description\": \"Makanan, Minum, Snack\",\n                    \"color\": \"#C2E9BD\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jj1xcre5e1v9hzm738zjn3e1\",\n                \"date\": \"2025-01-20T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 16000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                \"created_at\": \"2025-01-20T20:10:52.000000Z\",\n                \"updated_at\": \"2025-01-20T20:10:52.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                    \"name\": \"Makanan/Minuman/Snack\",\n                    \"description\": \"Makanan, Minum, Snack\",\n                    \"color\": \"#C2E9BD\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jj13z8kzdezeh8xmv4qnhe6f\",\n                \"date\": \"2025-01-20T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 20000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                \"created_at\": \"2025-01-20T12:46:36.000000Z\",\n                \"updated_at\": \"2025-01-20T12:46:36.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                    \"name\": \"Makanan/Minuman/Snack\",\n                    \"description\": \"Makanan, Minum, Snack\",\n                    \"color\": \"#C2E9BD\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jhzbbnqx801331sw19edf9pe\",\n                \"date\": \"2025-01-19T00:00:00.000000Z\",\n                \"description\": \"Tiket bus jkt-sby\",\n                \"amount\": 390000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyybmjeg70ywpq1qj6wfa\",\n                \"created_at\": \"2025-01-19T20:17:13.000000Z\",\n                \"updated_at\": \"2025-01-19T20:17:13.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyybmjeg70ywpq1qj6wfa\",\n                    \"name\": \"Pembayaran\",\n                    \"description\": \"Pembayaran\",\n                    \"color\": \"#C71CF0\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jhyx0v0v5kvadxmkpvm17yya\",\n                \"date\": \"2025-01-19T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 28000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                \"created_at\": \"2025-01-19T16:06:38.000000Z\",\n                \"updated_at\": \"2025-01-19T16:06:38.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                    \"name\": \"Makanan/Minuman/Snack\",\n                    \"description\": \"Makanan, Minum, Snack\",\n                    \"color\": \"#C2E9BD\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jhyj0pj3xdsxdd7h7asz58w4\",\n                \"date\": \"2025-01-19T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 14000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                \"created_at\": \"2025-01-19T12:54:19.000000Z\",\n                \"updated_at\": \"2025-01-19T12:54:19.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                    \"name\": \"Makanan/Minuman/Snack\",\n                    \"description\": \"Makanan, Minum, Snack\",\n                    \"color\": \"#C2E9BD\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jhyj0fm2vccmbfj359mb70yg\",\n                \"date\": \"2025-01-19T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 30000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyyzaj9spc0c5csgcdpe0\",\n                \"created_at\": \"2025-01-19T12:54:12.000000Z\",\n                \"updated_at\": \"2025-01-19T12:54:12.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyyzaj9spc0c5csgcdpe0\",\n                    \"name\": \"Laundry\",\n                    \"description\": \"Laundry\",\n                    \"color\": \"#F06EBA\",\n                    \"created_at\": \"2024-10-20T17:17:54.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:54.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jhy4xz4d8m32prqjhj2079hh\",\n                \"date\": \"2025-01-19T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 25000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                \"created_at\": \"2025-01-19T09:05:38.000000Z\",\n                \"updated_at\": \"2025-01-19T09:05:38.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                    \"name\": \"Makanan/Minuman/Snack\",\n                    \"description\": \"Makanan, Minum, Snack\",\n                    \"color\": \"#C2E9BD\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jhwrtgsgjnq2dabqfbahn8ev\",\n                \"date\": \"2025-01-18T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 22000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                \"created_at\": \"2025-01-18T20:14:48.000000Z\",\n                \"updated_at\": \"2025-01-18T20:14:48.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                    \"name\": \"Makanan/Minuman/Snack\",\n                    \"description\": \"Makanan, Minum, Snack\",\n                    \"color\": \"#C2E9BD\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jhw7cs7phv8t0894yc8tn1s9\",\n                \"date\": \"2025-01-18T00:00:00.000000Z\",\n                \"description\": \"Perlengkapan & Snack\",\n                \"amount\": 150000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyyt2g15jg0vba8md0rhf\",\n                \"created_at\": \"2025-01-18T15:10:12.000000Z\",\n                \"updated_at\": \"2025-01-18T15:10:12.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyyt2g15jg0vba8md0rhf\",\n                    \"name\": \"Belanja\",\n                    \"description\": \"Belanja\",\n                    \"color\": \"#007CF0\",\n                    \"created_at\": \"2024-10-20T17:17:54.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:54.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jhvnfecxcthmy4skc4smyx81\",\n                \"date\": \"2025-01-18T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 32000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                \"created_at\": \"2025-01-18T09:57:05.000000Z\",\n                \"updated_at\": \"2025-01-18T09:57:05.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                    \"name\": \"Makanan/Minuman/Snack\",\n                    \"description\": \"Makanan, Minum, Snack\",\n                    \"color\": \"#C2E9BD\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jhtnw77dpjbgq7b91ab99mk7\",\n                \"date\": \"2025-01-18T00:00:00.000000Z\",\n                \"description\": \"Belanja snack\",\n                \"amount\": 43000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                \"created_at\": \"2025-01-18T00:44:49.000000Z\",\n                \"updated_at\": \"2025-01-18T00:44:49.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                    \"name\": \"Makanan/Minuman/Snack\",\n                    \"description\": \"Makanan, Minum, Snack\",\n                    \"color\": \"#C2E9BD\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jht2ex584j2px5cmgzb80v4e\",\n                \"date\": \"2025-01-17T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 13000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                \"created_at\": \"2025-01-17T19:05:30.000000Z\",\n                \"updated_at\": \"2025-01-17T19:05:30.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                    \"name\": \"Makanan/Minuman/Snack\",\n                    \"description\": \"Makanan, Minum, Snack\",\n                    \"color\": \"#C2E9BD\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jhscxsejz7yrgeh8qds1rkrq\",\n                \"date\": \"2025-01-17T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 20000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                \"created_at\": \"2025-01-17T12:49:09.000000Z\",\n                \"updated_at\": \"2025-01-17T12:49:09.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                    \"name\": \"Makanan/Minuman/Snack\",\n                    \"description\": \"Makanan, Minum, Snack\",\n                    \"color\": \"#C2E9BD\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jhq3j4nxdjsgw53ptm5fwng2\",\n                \"date\": \"2025-01-16T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 19000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                \"created_at\": \"2025-01-16T15:27:01.000000Z\",\n                \"updated_at\": \"2025-01-16T15:27:01.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                    \"name\": \"Makanan/Minuman/Snack\",\n                    \"description\": \"Makanan, Minum, Snack\",\n                    \"color\": \"#C2E9BD\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jhnfbkmkyr5qhvbdhvq0sqbn\",\n                \"date\": \"2025-01-16T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 36000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                \"created_at\": \"2025-01-16T00:14:41.000000Z\",\n                \"updated_at\": \"2025-01-16T00:14:41.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                    \"name\": \"Makanan/Minuman/Snack\",\n                    \"description\": \"Makanan, Minum, Snack\",\n                    \"color\": \"#C2E9BD\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jhmgt36a8003qw6wnahkbzwg\",\n                \"date\": \"2025-01-15T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 19000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                \"created_at\": \"2025-01-15T15:20:50.000000Z\",\n                \"updated_at\": \"2025-01-15T15:20:50.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                    \"name\": \"Makanan/Minuman/Snack\",\n                    \"description\": \"Makanan, Minum, Snack\",\n                    \"color\": \"#C2E9BD\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jhnfcakrcj1dem8v3qa8p157\",\n                \"date\": \"2025-01-14T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 31000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                \"created_at\": \"2025-01-16T00:15:05.000000Z\",\n                \"updated_at\": \"2025-01-16T00:15:05.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                    \"name\": \"Makanan/Minuman/Snack\",\n                    \"description\": \"Makanan, Minum, Snack\",\n                    \"color\": \"#C2E9BD\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jhhy6echv1bdahkgnpg2ww08\",\n                \"date\": \"2025-01-14T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 16000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                \"created_at\": \"2025-01-14T15:17:03.000000Z\",\n                \"updated_at\": \"2025-01-14T15:17:03.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                    \"name\": \"Makanan/Minuman/Snack\",\n                    \"description\": \"Makanan, Minum, Snack\",\n                    \"color\": \"#C2E9BD\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jhfd6qtmcpje6b5306m87qbg\",\n                \"date\": \"2025-01-13T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 24000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                \"created_at\": \"2025-01-13T15:41:38.000000Z\",\n                \"updated_at\": \"2025-01-13T15:41:38.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                    \"name\": \"Makanan/Minuman/Snack\",\n                    \"description\": \"Makanan, Minum, Snack\",\n                    \"color\": \"#C2E9BD\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jhczx76rv0ptytp43f60gntm\",\n                \"date\": \"2025-01-12T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 99000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyy4yr63abrd239303c0d\",\n                \"created_at\": \"2025-01-12T10:10:46.000000Z\",\n                \"updated_at\": \"2025-01-12T10:10:46.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyy4yr63abrd239303c0d\",\n                    \"name\": \"Listrik\",\n                    \"description\": \"Tagihan listrik\",\n                    \"color\": \"#F0E668\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jhckd90z3ysxph7vx1cjfqh0\",\n                \"date\": \"2025-01-12T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 55000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                \"created_at\": \"2025-01-12T06:32:20.000000Z\",\n                \"updated_at\": \"2025-01-12T06:32:20.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                    \"name\": \"Makanan/Minuman/Snack\",\n                    \"description\": \"Makanan, Minum, Snack\",\n                    \"color\": \"#C2E9BD\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jhanyz22gba6tg98jsn17e9j\",\n                \"date\": \"2025-01-11T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 98000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyyt2g15jg0vba8md0rhf\",\n                \"created_at\": \"2025-01-11T12:38:28.000000Z\",\n                \"updated_at\": \"2025-01-11T12:38:28.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyyt2g15jg0vba8md0rhf\",\n                    \"name\": \"Belanja\",\n                    \"description\": \"Belanja\",\n                    \"color\": \"#007CF0\",\n                    \"created_at\": \"2024-10-20T17:17:54.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:54.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jha5zphx9x9hgj0h9fgd4ba0\",\n                \"date\": \"2025-01-11T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 27000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyyzaj9spc0c5csgcdpe0\",\n                \"created_at\": \"2025-01-11T07:59:15.000000Z\",\n                \"updated_at\": \"2025-01-11T07:59:15.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyyzaj9spc0c5csgcdpe0\",\n                    \"name\": \"Laundry\",\n                    \"description\": \"Laundry\",\n                    \"color\": \"#F06EBA\",\n                    \"created_at\": \"2024-10-20T17:17:54.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:54.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jha4sxy0zz5v0rsdd1dgjvt0\",\n                \"date\": \"2025-01-11T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 29000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                \"created_at\": \"2025-01-11T07:38:37.000000Z\",\n                \"updated_at\": \"2025-01-11T07:38:37.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                    \"name\": \"Makanan/Minuman/Snack\",\n                    \"description\": \"Makanan, Minum, Snack\",\n                    \"color\": \"#C2E9BD\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jh9hqwrq79xamps603ch17s3\",\n                \"date\": \"2025-01-11T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 23000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                \"created_at\": \"2025-01-11T02:05:28.000000Z\",\n                \"updated_at\": \"2025-01-11T02:05:28.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                    \"name\": \"Makanan/Minuman/Snack\",\n                    \"description\": \"Makanan, Minum, Snack\",\n                    \"color\": \"#C2E9BD\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jh9hqprv3d003p9srbj3btzn\",\n                \"date\": \"2025-01-11T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 1500000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyywp3cq0ysda0q4daxw4\",\n                \"created_at\": \"2025-01-11T02:05:22.000000Z\",\n                \"updated_at\": \"2025-01-11T02:05:22.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyywp3cq0ysda0q4daxw4\",\n                    \"name\": \"Kos\",\n                    \"description\": \"Kos\",\n                    \"color\": \"#9A5AEF\",\n                    \"created_at\": \"2024-10-20T17:17:54.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:54.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jhamy79qjs1nwf6a6p2bee61\",\n                \"date\": \"2025-01-10T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 31000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyyt2g15jg0vba8md0rhf\",\n                \"created_at\": \"2025-01-11T12:20:35.000000Z\",\n                \"updated_at\": \"2025-01-11T12:20:35.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyyt2g15jg0vba8md0rhf\",\n                    \"name\": \"Belanja\",\n                    \"description\": \"Belanja\",\n                    \"color\": \"#007CF0\",\n                    \"created_at\": \"2024-10-20T17:17:54.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:54.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jh9hq738j0s1j9sbs7thfyk0\",\n                \"date\": \"2025-01-10T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 15000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                \"created_at\": \"2025-01-11T02:05:06.000000Z\",\n                \"updated_at\": \"2025-01-11T02:05:06.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                    \"name\": \"Makanan/Minuman/Snack\",\n                    \"description\": \"Makanan, Minum, Snack\",\n                    \"color\": \"#C2E9BD\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jh77ex77e7sbnrs12z6ftrpw\",\n                \"date\": \"2025-01-10T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 38000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                \"created_at\": \"2025-01-10T04:27:19.000000Z\",\n                \"updated_at\": \"2025-01-10T04:27:19.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                    \"name\": \"Makanan/Minuman/Snack\",\n                    \"description\": \"Makanan, Minum, Snack\",\n                    \"color\": \"#C2E9BD\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jh77ekf6w1swq3djb7pgs0yw\",\n                \"date\": \"2025-01-09T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 28000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                \"created_at\": \"2025-01-10T04:27:09.000000Z\",\n                \"updated_at\": \"2025-01-10T04:27:09.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                    \"name\": \"Makanan/Minuman/Snack\",\n                    \"description\": \"Makanan, Minum, Snack\",\n                    \"color\": \"#C2E9BD\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jh77nv8eah5p7v886ysch4w4\",\n                \"date\": \"2025-01-08T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 23000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                \"created_at\": \"2025-01-10T04:31:06.000000Z\",\n                \"updated_at\": \"2025-01-10T04:31:06.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                    \"name\": \"Makanan/Minuman/Snack\",\n                    \"description\": \"Makanan, Minum, Snack\",\n                    \"color\": \"#C2E9BD\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jh77f9rgd28s78jr4jvr08t9\",\n                \"date\": \"2025-01-08T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 13000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                \"created_at\": \"2025-01-10T04:27:31.000000Z\",\n                \"updated_at\": \"2025-01-10T04:27:31.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                    \"name\": \"Makanan/Minuman/Snack\",\n                    \"description\": \"Makanan, Minum, Snack\",\n                    \"color\": \"#C2E9BD\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jh77eaq156gj5q0xwfxtjn6f\",\n                \"date\": \"2025-01-08T00:00:00.000000Z\",\n                \"description\": \"Makanan\",\n                \"amount\": 41000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyyt2g15jg0vba8md0rhf\",\n                \"created_at\": \"2025-01-10T04:27:00.000000Z\",\n                \"updated_at\": \"2025-01-10T04:27:00.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyyt2g15jg0vba8md0rhf\",\n                    \"name\": \"Belanja\",\n                    \"description\": \"Belanja\",\n                    \"color\": \"#007CF0\",\n                    \"created_at\": \"2024-10-20T17:17:54.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:54.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jha5pqa563h25ewxftf08bbc\",\n                \"date\": \"2025-01-07T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 34000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyyzaj9spc0c5csgcdpe0\",\n                \"created_at\": \"2025-01-11T07:54:21.000000Z\",\n                \"updated_at\": \"2025-01-11T07:54:21.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyyzaj9spc0c5csgcdpe0\",\n                    \"name\": \"Laundry\",\n                    \"description\": \"Laundry\",\n                    \"color\": \"#F06EBA\",\n                    \"created_at\": \"2024-10-20T17:17:54.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:54.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jh77h8v6j19gt7zzn0k3vnqy\",\n                \"date\": \"2025-01-07T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 15000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                \"created_at\": \"2025-01-10T04:28:36.000000Z\",\n                \"updated_at\": \"2025-01-10T04:28:36.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                    \"name\": \"Makanan/Minuman/Snack\",\n                    \"description\": \"Makanan, Minum, Snack\",\n                    \"color\": \"#C2E9BD\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jh77tz87gv9fvt5tgdb4ptcr\",\n                \"date\": \"2025-01-05T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 91000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyyt2g15jg0vba8md0rhf\",\n                \"created_at\": \"2025-01-10T04:33:54.000000Z\",\n                \"updated_at\": \"2025-01-10T04:33:54.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyyt2g15jg0vba8md0rhf\",\n                    \"name\": \"Belanja\",\n                    \"description\": \"Belanja\",\n                    \"color\": \"#007CF0\",\n                    \"created_at\": \"2024-10-20T17:17:54.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:54.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jh77t3p1mjd2nwvtqxag3v2z\",\n                \"date\": \"2025-01-05T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 25000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                \"created_at\": \"2025-01-10T04:33:26.000000Z\",\n                \"updated_at\": \"2025-01-10T04:33:26.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                    \"name\": \"Makanan/Minuman/Snack\",\n                    \"description\": \"Makanan, Minum, Snack\",\n                    \"color\": \"#C2E9BD\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jh77skpzm6ya34bsyknhrtx1\",\n                \"date\": \"2025-01-05T00:00:00.000000Z\",\n                \"description\": \"degan\",\n                \"amount\": 29000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                \"created_at\": \"2025-01-10T04:33:09.000000Z\",\n                \"updated_at\": \"2025-01-10T04:33:09.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                    \"name\": \"Makanan/Minuman/Snack\",\n                    \"description\": \"Makanan, Minum, Snack\",\n                    \"color\": \"#C2E9BD\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jh77s6kyk85e3xcaxhdfznhb\",\n                \"date\": \"2025-01-05T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 27000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                \"created_at\": \"2025-01-10T04:32:56.000000Z\",\n                \"updated_at\": \"2025-01-10T04:32:56.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                    \"name\": \"Makanan/Minuman/Snack\",\n                    \"description\": \"Makanan, Minum, Snack\",\n                    \"color\": \"#C2E9BD\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jgqz7mc49xz4fzf5j7h5ce21\",\n                \"date\": \"2025-01-04T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 45000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                \"created_at\": \"2025-01-04T06:14:55.000000Z\",\n                \"updated_at\": \"2025-01-04T06:14:55.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                    \"name\": \"Makanan/Minuman/Snack\",\n                    \"description\": \"Makanan, Minum, Snack\",\n                    \"color\": \"#C2E9BD\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jgqz7dd5emh7cfbmr8j6f0b9\",\n                \"date\": \"2025-01-04T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 24000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                \"created_at\": \"2025-01-04T06:14:48.000000Z\",\n                \"updated_at\": \"2025-01-04T06:14:48.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                    \"name\": \"Makanan/Minuman/Snack\",\n                    \"description\": \"Makanan, Minum, Snack\",\n                    \"color\": \"#C2E9BD\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jgnm92k50c50r28yr4c2mp1s\",\n                \"date\": \"2025-01-03T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 19000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                \"created_at\": \"2025-01-03T08:24:59.000000Z\",\n                \"updated_at\": \"2025-01-03T08:24:59.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                    \"name\": \"Makanan/Minuman/Snack\",\n                    \"description\": \"Makanan, Minum, Snack\",\n                    \"color\": \"#C2E9BD\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jgncayg9sajf4jtdk6awxjf7\",\n                \"date\": \"2025-01-03T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 10000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                \"created_at\": \"2025-01-03T06:06:12.000000Z\",\n                \"updated_at\": \"2025-01-03T06:06:12.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                    \"name\": \"Makanan/Minuman/Snack\",\n                    \"description\": \"Makanan, Minum, Snack\",\n                    \"color\": \"#C2E9BD\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jgncahn63c5xfjtq3kbtpj1j\",\n                \"date\": \"2025-01-03T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 19000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                \"created_at\": \"2025-01-03T06:05:59.000000Z\",\n                \"updated_at\": \"2025-01-03T06:05:59.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                    \"name\": \"Makanan/Minuman/Snack\",\n                    \"description\": \"Makanan, Minum, Snack\",\n                    \"color\": \"#C2E9BD\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jgn1qkj061mb00ww3z4bx8yp\",\n                \"date\": \"2025-01-03T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 10000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                \"created_at\": \"2025-01-03T03:00:52.000000Z\",\n                \"updated_at\": \"2025-01-03T03:00:52.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                    \"name\": \"Makanan/Minuman/Snack\",\n                    \"description\": \"Makanan, Minum, Snack\",\n                    \"color\": \"#C2E9BD\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jgk29f4jz293kqktv6d2s1px\",\n                \"date\": \"2025-01-02T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 18000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                \"created_at\": \"2025-01-02T08:32:09.000000Z\",\n                \"updated_at\": \"2025-01-02T08:32:09.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                    \"name\": \"Makanan/Minuman/Snack\",\n                    \"description\": \"Makanan, Minum, Snack\",\n                    \"color\": \"#C2E9BD\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jggxnyhz6133ndfgt8abhsxn\",\n                \"date\": \"2025-01-01T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 28000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyyzaj9spc0c5csgcdpe0\",\n                \"created_at\": \"2025-01-01T12:33:06.000000Z\",\n                \"updated_at\": \"2025-01-01T12:33:06.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyyzaj9spc0c5csgcdpe0\",\n                    \"name\": \"Laundry\",\n                    \"description\": \"Laundry\",\n                    \"color\": \"#F06EBA\",\n                    \"created_at\": \"2024-10-20T17:17:54.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:54.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jgg65wb0hfyy467gh0g9jx3m\",\n                \"date\": \"2025-01-01T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 28000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                \"created_at\": \"2025-01-01T05:42:22.000000Z\",\n                \"updated_at\": \"2025-01-01T05:42:22.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                    \"name\": \"Makanan/Minuman/Snack\",\n                    \"description\": \"Makanan, Minum, Snack\",\n                    \"color\": \"#C2E9BD\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jgg65mevz30kyfggrfaehw74\",\n                \"date\": \"2025-01-01T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 35000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                \"created_at\": \"2025-01-01T05:42:14.000000Z\",\n                \"updated_at\": \"2025-01-01T05:42:14.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                    \"name\": \"Makanan/Minuman/Snack\",\n                    \"description\": \"Makanan, Minum, Snack\",\n                    \"color\": \"#C2E9BD\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jgg07thgtmgbc7nrpwrarhy3\",\n                \"date\": \"2025-01-01T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 30000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyy7k87htadysxfgwdepm\",\n                \"created_at\": \"2025-01-01T03:58:35.000000Z\",\n                \"updated_at\": \"2025-01-01T03:58:35.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyy7k87htadysxfgwdepm\",\n                    \"name\": \"Pulsa\",\n                    \"description\": \"Pulsa\",\n                    \"color\": \"#90A8F0\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jgf3e3vsgycfw1xvqdet7x3b\",\n                \"date\": \"2025-01-01T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 25000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                \"created_at\": \"2024-12-31T19:35:12.000000Z\",\n                \"updated_at\": \"2024-12-31T19:35:12.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                    \"name\": \"Makanan/Minuman/Snack\",\n                    \"description\": \"Makanan, Minum, Snack\",\n                    \"color\": \"#C2E9BD\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            }\n        ]\n    }\n}"
+					"body": "{\n    \"success\": true,\n    \"message\": \"Stream report\",\n    \"data\": {\n        \"date\": \"2025-01\",\n        \"user\": {\n            \"id\": \"e93333ae-f996-4f96-8c4a-d6acd9d43dea\",\n            \"name\": \"Admin User\",\n            \"username\": \"admin\",\n            \"email\": \"admin@mail.com\",\n            \"email_verified_at\": \"2024-10-20T17:17:52.000000Z\",\n            \"profile_photo_path\": \"/assets/img/profile/admin.png\",\n            \"role\": \"admin\",\n            \"created_at\": \"2024-10-20T17:17:52.000000Z\",\n            \"updated_at\": \"2024-10-20T17:17:52.000000Z\",\n            \"deleted_at\": null\n        },\n        \"account\": {\n            \"id\": \"01janf43gzs3d2y241r5pr84cp\",\n            \"name\": \"Pocket 1\",\n            \"balance\": -2483914,\n            \"description\": \"Tabungan Hidup\",\n            \"created_at\": \"2024-10-20T17:20:43.000000Z\",\n            \"updated_at\": \"2025-07-17T14:09:26.000000Z\",\n            \"opening_balance\": 0,\n            \"pivot\": {\n                \"user_id\": \"e93333ae-f996-4f96-8c4a-d6acd9d43dea\",\n                \"account_id\": \"01janf43gzs3d2y241r5pr84cp\",\n                \"created_at\": \"2024-10-20T17:20:43.000000Z\",\n                \"updated_at\": \"2024-10-20T17:20:43.000000Z\"\n            }\n        },\n        \"total_amount\": {\n            \"income\": 6200000,\n            \"expense\": 4721000,\n            \"total\": 1479000,\n            \"balance_end\": 1525000\n        },\n        \"transactions\": [\n            {\n                \"id\": \"01jjy98x7xtv2b26zdxyxajbvq\",\n                \"date\": \"2025-01-31T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 15000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                \"created_at\": \"2025-01-31T20:37:13.000000Z\",\n                \"updated_at\": \"2025-01-31T20:37:13.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                    \"name\": \"Makanan/Minuman/Snack\",\n                    \"description\": \"Makanan, Minum, Snack\",\n                    \"color\": \"#C2E9BD\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jjxbhv3vp3cay2jcf2dvt2d9\",\n                \"date\": \"2025-01-31T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 15000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                \"created_at\": \"2025-01-31T11:57:48.000000Z\",\n                \"updated_at\": \"2025-01-31T11:57:48.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                    \"name\": \"Makanan/Minuman/Snack\",\n                    \"description\": \"Makanan, Minum, Snack\",\n                    \"color\": \"#C2E9BD\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jjvj5an42tpwzg8y85180mny\",\n                \"date\": \"2025-01-30T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 15000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                \"created_at\": \"2025-01-30T19:14:50.000000Z\",\n                \"updated_at\": \"2025-01-30T19:14:50.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                    \"name\": \"Makanan/Minuman/Snack\",\n                    \"description\": \"Makanan, Minum, Snack\",\n                    \"color\": \"#C2E9BD\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jjvbsspze7kqxz4m0sz8pz25\",\n                \"date\": \"2025-01-30T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 29000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                \"created_at\": \"2025-01-30T17:23:40.000000Z\",\n                \"updated_at\": \"2025-01-30T17:23:40.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                    \"name\": \"Makanan/Minuman/Snack\",\n                    \"description\": \"Makanan, Minum, Snack\",\n                    \"color\": \"#C2E9BD\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jjtwdn2ns44ad9g52mxdy1cb\",\n                \"date\": \"2025-01-30T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 6200000,\n                \"type\": \"income\",\n                \"transactions_category_id\": \"01janeyxqq2ta0pnz1eh6395jb\",\n                \"created_at\": \"2025-01-30T12:54:54.000000Z\",\n                \"updated_at\": \"2025-01-30T12:54:54.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyxqq2ta0pnz1eh6395jb\",\n                    \"name\": \"Uang Masuk\",\n                    \"description\": \"Uang masuk ke rekening\",\n                    \"color\": \"#00CC06\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jjtvc8m0qqb8qm8fr55v14q3\",\n                \"date\": \"2025-01-30T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 20000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                \"created_at\": \"2025-01-30T12:36:40.000000Z\",\n                \"updated_at\": \"2025-01-30T12:36:40.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                    \"name\": \"Makanan/Minuman/Snack\",\n                    \"description\": \"Makanan, Minum, Snack\",\n                    \"color\": \"#C2E9BD\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jjs24m995ahbafhtdjfe5vnb\",\n                \"date\": \"2025-01-29T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 25000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                \"created_at\": \"2025-01-29T19:56:21.000000Z\",\n                \"updated_at\": \"2025-01-29T19:56:21.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                    \"name\": \"Makanan/Minuman/Snack\",\n                    \"description\": \"Makanan, Minum, Snack\",\n                    \"color\": \"#C2E9BD\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jjs246vae69358n206xar2dw\",\n                \"date\": \"2025-01-29T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 30000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                \"created_at\": \"2025-01-29T19:56:07.000000Z\",\n                \"updated_at\": \"2025-01-29T19:56:07.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                    \"name\": \"Makanan/Minuman/Snack\",\n                    \"description\": \"Makanan, Minum, Snack\",\n                    \"color\": \"#C2E9BD\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jjs23xfp3fcep88cr4bewcgj\",\n                \"date\": \"2025-01-29T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 23000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                \"created_at\": \"2025-01-29T19:55:57.000000Z\",\n                \"updated_at\": \"2025-01-29T19:55:57.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                    \"name\": \"Makanan/Minuman/Snack\",\n                    \"description\": \"Makanan, Minum, Snack\",\n                    \"color\": \"#C2E9BD\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jjp40j5nsy98ayt4f5hwyt4x\",\n                \"date\": \"2025-01-28T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 19000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                \"created_at\": \"2025-01-28T16:31:21.000000Z\",\n                \"updated_at\": \"2025-01-28T16:31:21.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                    \"name\": \"Makanan/Minuman/Snack\",\n                    \"description\": \"Makanan, Minum, Snack\",\n                    \"color\": \"#C2E9BD\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jjnp9xf3faz3mmgx851gk4sp\",\n                \"date\": \"2025-01-28T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 15000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                \"created_at\": \"2025-01-28T12:31:48.000000Z\",\n                \"updated_at\": \"2025-01-28T12:31:48.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                    \"name\": \"Makanan/Minuman/Snack\",\n                    \"description\": \"Makanan, Minum, Snack\",\n                    \"color\": \"#C2E9BD\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jjmww6fvr4404rj6qqgcdj0k\",\n                \"date\": \"2025-01-28T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 12000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                \"created_at\": \"2025-01-28T05:07:24.000000Z\",\n                \"updated_at\": \"2025-01-28T05:07:24.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                    \"name\": \"Makanan/Minuman/Snack\",\n                    \"description\": \"Makanan, Minum, Snack\",\n                    \"color\": \"#C2E9BD\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jjmt7964nawp1szvmzw1mm4r\",\n                \"date\": \"2025-01-28T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 50000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyxy57pbbacg036x7b5pw\",\n                \"created_at\": \"2025-01-28T04:21:01.000000Z\",\n                \"updated_at\": \"2025-01-28T04:21:01.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyxy57pbbacg036x7b5pw\",\n                    \"name\": \"Transportasi\",\n                    \"description\": \"Transportasi\",\n                    \"color\": \"#F0E131\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jjhpr06m6b5mawevgh2g02af\",\n                \"date\": \"2025-01-26T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 14000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                \"created_at\": \"2025-01-26T23:22:31.000000Z\",\n                \"updated_at\": \"2025-01-26T23:22:31.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                    \"name\": \"Makanan/Minuman/Snack\",\n                    \"description\": \"Makanan, Minum, Snack\",\n                    \"color\": \"#C2E9BD\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jjhpqq4171en0wcejhdfnt36\",\n                \"date\": \"2025-01-26T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 25000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyyp3h87080a70r6yna5a\",\n                \"created_at\": \"2025-01-26T23:22:22.000000Z\",\n                \"updated_at\": \"2025-01-26T23:22:22.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyyp3h87080a70r6yna5a\",\n                    \"name\": \"Hiburan\",\n                    \"description\": \"Hiburan\",\n                    \"color\": \"#0BF0C8\",\n                    \"created_at\": \"2024-10-20T17:17:54.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:54.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jjh4aadya13nyp7xthbh5v0a\",\n                \"date\": \"2025-01-26T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 20000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyy7k87htadysxfgwdepm\",\n                \"created_at\": \"2025-01-26T18:00:29.000000Z\",\n                \"updated_at\": \"2025-01-26T18:00:29.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyy7k87htadysxfgwdepm\",\n                    \"name\": \"Pulsa\",\n                    \"description\": \"Pulsa\",\n                    \"color\": \"#90A8F0\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jjgk4h8smhvyp4jmskepgzen\",\n                \"date\": \"2025-01-26T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 15000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                \"created_at\": \"2025-01-26T13:00:13.000000Z\",\n                \"updated_at\": \"2025-01-26T13:00:13.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                    \"name\": \"Makanan/Minuman/Snack\",\n                    \"description\": \"Makanan, Minum, Snack\",\n                    \"color\": \"#C2E9BD\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jjgk46ra6rwq9vqmc2x9vc35\",\n                \"date\": \"2025-01-26T00:00:00.000000Z\",\n                \"description\": \"Potong rambut\",\n                \"amount\": 20000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyzeth7z87kax0v72ebw1\",\n                \"created_at\": \"2025-01-26T13:00:03.000000Z\",\n                \"updated_at\": \"2025-01-26T13:00:03.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyzeth7z87kax0v72ebw1\",\n                    \"name\": \"Lainnya\",\n                    \"description\": \"Pengeluaran lain-lain\",\n                    \"color\": \"#CDBDA9\",\n                    \"created_at\": \"2024-10-20T17:17:55.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:55.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jjgk3bdvg2chjmrmeb1yasp9\",\n                \"date\": \"2025-01-26T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 97000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyyt2g15jg0vba8md0rhf\",\n                \"created_at\": \"2025-01-26T12:59:35.000000Z\",\n                \"updated_at\": \"2025-01-26T12:59:35.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyyt2g15jg0vba8md0rhf\",\n                    \"name\": \"Belanja\",\n                    \"description\": \"Belanja\",\n                    \"color\": \"#007CF0\",\n                    \"created_at\": \"2024-10-20T17:17:54.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:54.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jje3rt8dpfrv2pn413ychykv\",\n                \"date\": \"2025-01-25T00:00:00.000000Z\",\n                \"description\": \"Tiket keteta SBY-JKT\",\n                \"amount\": 427000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyybmjeg70ywpq1qj6wfa\",\n                \"created_at\": \"2025-01-25T13:53:12.000000Z\",\n                \"updated_at\": \"2025-01-25T13:53:12.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyybmjeg70ywpq1qj6wfa\",\n                    \"name\": \"Pembayaran\",\n                    \"description\": \"Pembayaran\",\n                    \"color\": \"#C71CF0\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jjdfp9aqhjppcr73cew3gs92\",\n                \"date\": \"2025-01-25T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 15000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyxy57pbbacg036x7b5pw\",\n                \"created_at\": \"2025-01-25T08:02:17.000000Z\",\n                \"updated_at\": \"2025-01-25T08:02:17.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyxy57pbbacg036x7b5pw\",\n                    \"name\": \"Transportasi\",\n                    \"description\": \"Transportasi\",\n                    \"color\": \"#F0E131\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jjbw5q52279g8x8pgzvk0x88\",\n                \"date\": \"2025-01-24T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 44000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyxy57pbbacg036x7b5pw\",\n                \"created_at\": \"2025-01-24T17:01:57.000000Z\",\n                \"updated_at\": \"2025-01-24T17:01:57.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyxy57pbbacg036x7b5pw\",\n                    \"name\": \"Transportasi\",\n                    \"description\": \"Transportasi\",\n                    \"color\": \"#F0E131\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jjbe42syjthw7p7t2sabkrwx\",\n                \"date\": \"2025-01-24T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 25000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                \"created_at\": \"2025-01-24T12:56:23.000000Z\",\n                \"updated_at\": \"2025-01-24T12:56:23.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                    \"name\": \"Makanan/Minuman/Snack\",\n                    \"description\": \"Makanan, Minum, Snack\",\n                    \"color\": \"#C2E9BD\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jjb9sqck0sfwwst0h49983x0\",\n                \"date\": \"2025-01-23T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 24000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyyzaj9spc0c5csgcdpe0\",\n                \"created_at\": \"2025-01-24T11:40:50.000000Z\",\n                \"updated_at\": \"2025-01-24T11:40:50.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyyzaj9spc0c5csgcdpe0\",\n                    \"name\": \"Laundry\",\n                    \"description\": \"Laundry\",\n                    \"color\": \"#F06EBA\",\n                    \"created_at\": \"2024-10-20T17:17:54.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:54.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jj9adjrt9chyqtmva430vt34\",\n                \"date\": \"2025-01-23T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 13000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                \"created_at\": \"2025-01-23T17:13:12.000000Z\",\n                \"updated_at\": \"2025-01-23T17:13:12.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                    \"name\": \"Makanan/Minuman/Snack\",\n                    \"description\": \"Makanan, Minum, Snack\",\n                    \"color\": \"#C2E9BD\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jj96yw6zt3kvdj1nbey426gd\",\n                \"date\": \"2025-01-23T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 35000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                \"created_at\": \"2025-01-23T16:12:44.000000Z\",\n                \"updated_at\": \"2025-01-23T16:12:44.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                    \"name\": \"Makanan/Minuman/Snack\",\n                    \"description\": \"Makanan, Minum, Snack\",\n                    \"color\": \"#C2E9BD\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jj8t687zcgn8bx3qtzhtkda6\",\n                \"date\": \"2025-01-23T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 25000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                \"created_at\": \"2025-01-23T12:29:34.000000Z\",\n                \"updated_at\": \"2025-01-23T12:29:34.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                    \"name\": \"Makanan/Minuman/Snack\",\n                    \"description\": \"Makanan, Minum, Snack\",\n                    \"color\": \"#C2E9BD\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jj8671f2m538360dqs5137s6\",\n                \"date\": \"2025-01-23T00:00:00.000000Z\",\n                \"description\": \"Parfum\",\n                \"amount\": 120000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyybmjeg70ywpq1qj6wfa\",\n                \"created_at\": \"2025-01-23T06:40:29.000000Z\",\n                \"updated_at\": \"2025-01-23T06:40:29.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyybmjeg70ywpq1qj6wfa\",\n                    \"name\": \"Pembayaran\",\n                    \"description\": \"Pembayaran\",\n                    \"color\": \"#C71CF0\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jj6kskn3nd3makg49b644jez\",\n                \"date\": \"2025-01-22T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 13000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                \"created_at\": \"2025-01-22T15:59:20.000000Z\",\n                \"updated_at\": \"2025-01-22T15:59:20.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                    \"name\": \"Makanan/Minuman/Snack\",\n                    \"description\": \"Makanan, Minum, Snack\",\n                    \"color\": \"#C2E9BD\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jj45bst2j2s2zz3dca9zy28x\",\n                \"date\": \"2025-01-21T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 26000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                \"created_at\": \"2025-01-21T17:08:38.000000Z\",\n                \"updated_at\": \"2025-01-21T17:08:38.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                    \"name\": \"Makanan/Minuman/Snack\",\n                    \"description\": \"Makanan, Minum, Snack\",\n                    \"color\": \"#C2E9BD\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jj3n7acc89gq6csab3gf4432\",\n                \"date\": \"2025-01-21T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 15000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                \"created_at\": \"2025-01-21T12:26:34.000000Z\",\n                \"updated_at\": \"2025-01-21T12:26:34.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                    \"name\": \"Makanan/Minuman/Snack\",\n                    \"description\": \"Makanan, Minum, Snack\",\n                    \"color\": \"#C2E9BD\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jj1xcre5e1v9hzm738zjn3e1\",\n                \"date\": \"2025-01-20T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 16000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                \"created_at\": \"2025-01-20T20:10:52.000000Z\",\n                \"updated_at\": \"2025-01-20T20:10:52.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                    \"name\": \"Makanan/Minuman/Snack\",\n                    \"description\": \"Makanan, Minum, Snack\",\n                    \"color\": \"#C2E9BD\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jj13z8kzdezeh8xmv4qnhe6f\",\n                \"date\": \"2025-01-20T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 20000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                \"created_at\": \"2025-01-20T12:46:36.000000Z\",\n                \"updated_at\": \"2025-01-20T12:46:36.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                    \"name\": \"Makanan/Minuman/Snack\",\n                    \"description\": \"Makanan, Minum, Snack\",\n                    \"color\": \"#C2E9BD\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jhzbbnqx801331sw19edf9pe\",\n                \"date\": \"2025-01-19T00:00:00.000000Z\",\n                \"description\": \"Tiket bus jkt-sby\",\n                \"amount\": 390000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyybmjeg70ywpq1qj6wfa\",\n                \"created_at\": \"2025-01-19T20:17:13.000000Z\",\n                \"updated_at\": \"2025-01-19T20:17:13.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyybmjeg70ywpq1qj6wfa\",\n                    \"name\": \"Pembayaran\",\n                    \"description\": \"Pembayaran\",\n                    \"color\": \"#C71CF0\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jhyx0v0v5kvadxmkpvm17yya\",\n                \"date\": \"2025-01-19T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 28000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                \"created_at\": \"2025-01-19T16:06:38.000000Z\",\n                \"updated_at\": \"2025-01-19T16:06:38.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                    \"name\": \"Makanan/Minuman/Snack\",\n                    \"description\": \"Makanan, Minum, Snack\",\n                    \"color\": \"#C2E9BD\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jhyj0pj3xdsxdd7h7asz58w4\",\n                \"date\": \"2025-01-19T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 14000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                \"created_at\": \"2025-01-19T12:54:19.000000Z\",\n                \"updated_at\": \"2025-01-19T12:54:19.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                    \"name\": \"Makanan/Minuman/Snack\",\n                    \"description\": \"Makanan, Minum, Snack\",\n                    \"color\": \"#C2E9BD\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jhyj0fm2vccmbfj359mb70yg\",\n                \"date\": \"2025-01-19T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 30000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyyzaj9spc0c5csgcdpe0\",\n                \"created_at\": \"2025-01-19T12:54:12.000000Z\",\n                \"updated_at\": \"2025-01-19T12:54:12.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyyzaj9spc0c5csgcdpe0\",\n                    \"name\": \"Laundry\",\n                    \"description\": \"Laundry\",\n                    \"color\": \"#F06EBA\",\n                    \"created_at\": \"2024-10-20T17:17:54.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:54.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jhy4xz4d8m32prqjhj2079hh\",\n                \"date\": \"2025-01-19T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 25000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                \"created_at\": \"2025-01-19T09:05:38.000000Z\",\n                \"updated_at\": \"2025-01-19T09:05:38.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                    \"name\": \"Makanan/Minuman/Snack\",\n                    \"description\": \"Makanan, Minum, Snack\",\n                    \"color\": \"#C2E9BD\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jhwrtgsgjnq2dabqfbahn8ev\",\n                \"date\": \"2025-01-18T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 22000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                \"created_at\": \"2025-01-18T20:14:48.000000Z\",\n                \"updated_at\": \"2025-01-18T20:14:48.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                    \"name\": \"Makanan/Minuman/Snack\",\n                    \"description\": \"Makanan, Minum, Snack\",\n                    \"color\": \"#C2E9BD\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jhw7cs7phv8t0894yc8tn1s9\",\n                \"date\": \"2025-01-18T00:00:00.000000Z\",\n                \"description\": \"Perlengkapan & Snack\",\n                \"amount\": 150000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyyt2g15jg0vba8md0rhf\",\n                \"created_at\": \"2025-01-18T15:10:12.000000Z\",\n                \"updated_at\": \"2025-01-18T15:10:12.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyyt2g15jg0vba8md0rhf\",\n                    \"name\": \"Belanja\",\n                    \"description\": \"Belanja\",\n                    \"color\": \"#007CF0\",\n                    \"created_at\": \"2024-10-20T17:17:54.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:54.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jhvnfecxcthmy4skc4smyx81\",\n                \"date\": \"2025-01-18T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 32000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                \"created_at\": \"2025-01-18T09:57:05.000000Z\",\n                \"updated_at\": \"2025-01-18T09:57:05.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                    \"name\": \"Makanan/Minuman/Snack\",\n                    \"description\": \"Makanan, Minum, Snack\",\n                    \"color\": \"#C2E9BD\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jhtnw77dpjbgq7b91ab99mk7\",\n                \"date\": \"2025-01-18T00:00:00.000000Z\",\n                \"description\": \"Belanja snack\",\n                \"amount\": 43000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                \"created_at\": \"2025-01-18T00:44:49.000000Z\",\n                \"updated_at\": \"2025-01-18T00:44:49.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                    \"name\": \"Makanan/Minuman/Snack\",\n                    \"description\": \"Makanan, Minum, Snack\",\n                    \"color\": \"#C2E9BD\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jht2ex584j2px5cmgzb80v4e\",\n                \"date\": \"2025-01-17T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 13000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                \"created_at\": \"2025-01-17T19:05:30.000000Z\",\n                \"updated_at\": \"2025-01-17T19:05:30.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                    \"name\": \"Makanan/Minuman/Snack\",\n                    \"description\": \"Makanan, Minum, Snack\",\n                    \"color\": \"#C2E9BD\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jhscxsejz7yrgeh8qds1rkrq\",\n                \"date\": \"2025-01-17T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 20000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                \"created_at\": \"2025-01-17T12:49:09.000000Z\",\n                \"updated_at\": \"2025-01-17T12:49:09.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                    \"name\": \"Makanan/Minuman/Snack\",\n                    \"description\": \"Makanan, Minum, Snack\",\n                    \"color\": \"#C2E9BD\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jhq3j4nxdjsgw53ptm5fwng2\",\n                \"date\": \"2025-01-16T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 19000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                \"created_at\": \"2025-01-16T15:27:01.000000Z\",\n                \"updated_at\": \"2025-01-16T15:27:01.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                    \"name\": \"Makanan/Minuman/Snack\",\n                    \"description\": \"Makanan, Minum, Snack\",\n                    \"color\": \"#C2E9BD\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jhnfbkmkyr5qhvbdhvq0sqbn\",\n                \"date\": \"2025-01-16T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 36000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                \"created_at\": \"2025-01-16T00:14:41.000000Z\",\n                \"updated_at\": \"2025-01-16T00:14:41.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                    \"name\": \"Makanan/Minuman/Snack\",\n                    \"description\": \"Makanan, Minum, Snack\",\n                    \"color\": \"#C2E9BD\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jhmgt36a8003qw6wnahkbzwg\",\n                \"date\": \"2025-01-15T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 19000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                \"created_at\": \"2025-01-15T15:20:50.000000Z\",\n                \"updated_at\": \"2025-01-15T15:20:50.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                    \"name\": \"Makanan/Minuman/Snack\",\n                    \"description\": \"Makanan, Minum, Snack\",\n                    \"color\": \"#C2E9BD\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jhnfcakrcj1dem8v3qa8p157\",\n                \"date\": \"2025-01-14T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 31000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                \"created_at\": \"2025-01-16T00:15:05.000000Z\",\n                \"updated_at\": \"2025-01-16T00:15:05.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                    \"name\": \"Makanan/Minuman/Snack\",\n                    \"description\": \"Makanan, Minum, Snack\",\n                    \"color\": \"#C2E9BD\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jhhy6echv1bdahkgnpg2ww08\",\n                \"date\": \"2025-01-14T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 16000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                \"created_at\": \"2025-01-14T15:17:03.000000Z\",\n                \"updated_at\": \"2025-01-14T15:17:03.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                    \"name\": \"Makanan/Minuman/Snack\",\n                    \"description\": \"Makanan, Minum, Snack\",\n                    \"color\": \"#C2E9BD\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jhfd6qtmcpje6b5306m87qbg\",\n                \"date\": \"2025-01-13T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 24000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                \"created_at\": \"2025-01-13T15:41:38.000000Z\",\n                \"updated_at\": \"2025-01-13T15:41:38.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                    \"name\": \"Makanan/Minuman/Snack\",\n                    \"description\": \"Makanan, Minum, Snack\",\n                    \"color\": \"#C2E9BD\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jhczx76rv0ptytp43f60gntm\",\n                \"date\": \"2025-01-12T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 99000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyy4yr63abrd239303c0d\",\n                \"created_at\": \"2025-01-12T10:10:46.000000Z\",\n                \"updated_at\": \"2025-01-12T10:10:46.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyy4yr63abrd239303c0d\",\n                    \"name\": \"Listrik\",\n                    \"description\": \"Tagihan listrik\",\n                    \"color\": \"#F0E668\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jhckd90z3ysxph7vx1cjfqh0\",\n                \"date\": \"2025-01-12T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 55000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                \"created_at\": \"2025-01-12T06:32:20.000000Z\",\n                \"updated_at\": \"2025-01-12T06:32:20.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                    \"name\": \"Makanan/Minuman/Snack\",\n                    \"description\": \"Makanan, Minum, Snack\",\n                    \"color\": \"#C2E9BD\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jhanyz22gba6tg98jsn17e9j\",\n                \"date\": \"2025-01-11T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 98000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyyt2g15jg0vba8md0rhf\",\n                \"created_at\": \"2025-01-11T12:38:28.000000Z\",\n                \"updated_at\": \"2025-01-11T12:38:28.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyyt2g15jg0vba8md0rhf\",\n                    \"name\": \"Belanja\",\n                    \"description\": \"Belanja\",\n                    \"color\": \"#007CF0\",\n                    \"created_at\": \"2024-10-20T17:17:54.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:54.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jha5zphx9x9hgj0h9fgd4ba0\",\n                \"date\": \"2025-01-11T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 27000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyyzaj9spc0c5csgcdpe0\",\n                \"created_at\": \"2025-01-11T07:59:15.000000Z\",\n                \"updated_at\": \"2025-01-11T07:59:15.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyyzaj9spc0c5csgcdpe0\",\n                    \"name\": \"Laundry\",\n                    \"description\": \"Laundry\",\n                    \"color\": \"#F06EBA\",\n                    \"created_at\": \"2024-10-20T17:17:54.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:54.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jha4sxy0zz5v0rsdd1dgjvt0\",\n                \"date\": \"2025-01-11T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 29000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                \"created_at\": \"2025-01-11T07:38:37.000000Z\",\n                \"updated_at\": \"2025-01-11T07:38:37.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                    \"name\": \"Makanan/Minuman/Snack\",\n                    \"description\": \"Makanan, Minum, Snack\",\n                    \"color\": \"#C2E9BD\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jh9hqwrq79xamps603ch17s3\",\n                \"date\": \"2025-01-11T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 23000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                \"created_at\": \"2025-01-11T02:05:28.000000Z\",\n                \"updated_at\": \"2025-01-11T02:05:28.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                    \"name\": \"Makanan/Minuman/Snack\",\n                    \"description\": \"Makanan, Minum, Snack\",\n                    \"color\": \"#C2E9BD\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jh9hqprv3d003p9srbj3btzn\",\n                \"date\": \"2025-01-11T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 1500000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyywp3cq0ysda0q4daxw4\",\n                \"created_at\": \"2025-01-11T02:05:22.000000Z\",\n                \"updated_at\": \"2025-01-11T02:05:22.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyywp3cq0ysda0q4daxw4\",\n                    \"name\": \"Kos\",\n                    \"description\": \"Kos\",\n                    \"color\": \"#9A5AEF\",\n                    \"created_at\": \"2024-10-20T17:17:54.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:54.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jhamy79qjs1nwf6a6p2bee61\",\n                \"date\": \"2025-01-10T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 31000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyyt2g15jg0vba8md0rhf\",\n                \"created_at\": \"2025-01-11T12:20:35.000000Z\",\n                \"updated_at\": \"2025-01-11T12:20:35.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyyt2g15jg0vba8md0rhf\",\n                    \"name\": \"Belanja\",\n                    \"description\": \"Belanja\",\n                    \"color\": \"#007CF0\",\n                    \"created_at\": \"2024-10-20T17:17:54.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:54.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jh9hq738j0s1j9sbs7thfyk0\",\n                \"date\": \"2025-01-10T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 15000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                \"created_at\": \"2025-01-11T02:05:06.000000Z\",\n                \"updated_at\": \"2025-01-11T02:05:06.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                    \"name\": \"Makanan/Minuman/Snack\",\n                    \"description\": \"Makanan, Minum, Snack\",\n                    \"color\": \"#C2E9BD\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jh77ex77e7sbnrs12z6ftrpw\",\n                \"date\": \"2025-01-10T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 38000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                \"created_at\": \"2025-01-10T04:27:19.000000Z\",\n                \"updated_at\": \"2025-01-10T04:27:19.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                    \"name\": \"Makanan/Minuman/Snack\",\n                    \"description\": \"Makanan, Minum, Snack\",\n                    \"color\": \"#C2E9BD\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jh77ekf6w1swq3djb7pgs0yw\",\n                \"date\": \"2025-01-09T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 28000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                \"created_at\": \"2025-01-10T04:27:09.000000Z\",\n                \"updated_at\": \"2025-01-10T04:27:09.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                    \"name\": \"Makanan/Minuman/Snack\",\n                    \"description\": \"Makanan, Minum, Snack\",\n                    \"color\": \"#C2E9BD\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jh77nv8eah5p7v886ysch4w4\",\n                \"date\": \"2025-01-08T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 23000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                \"created_at\": \"2025-01-10T04:31:06.000000Z\",\n                \"updated_at\": \"2025-01-10T04:31:06.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                    \"name\": \"Makanan/Minuman/Snack\",\n                    \"description\": \"Makanan, Minum, Snack\",\n                    \"color\": \"#C2E9BD\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jh77f9rgd28s78jr4jvr08t9\",\n                \"date\": \"2025-01-08T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 13000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                \"created_at\": \"2025-01-10T04:27:31.000000Z\",\n                \"updated_at\": \"2025-01-10T04:27:31.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                    \"name\": \"Makanan/Minuman/Snack\",\n                    \"description\": \"Makanan, Minum, Snack\",\n                    \"color\": \"#C2E9BD\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jh77eaq156gj5q0xwfxtjn6f\",\n                \"date\": \"2025-01-08T00:00:00.000000Z\",\n                \"description\": \"Makanan\",\n                \"amount\": 41000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyyt2g15jg0vba8md0rhf\",\n                \"created_at\": \"2025-01-10T04:27:00.000000Z\",\n                \"updated_at\": \"2025-01-10T04:27:00.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyyt2g15jg0vba8md0rhf\",\n                    \"name\": \"Belanja\",\n                    \"description\": \"Belanja\",\n                    \"color\": \"#007CF0\",\n                    \"created_at\": \"2024-10-20T17:17:54.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:54.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jha5pqa563h25ewxftf08bbc\",\n                \"date\": \"2025-01-07T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 34000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyyzaj9spc0c5csgcdpe0\",\n                \"created_at\": \"2025-01-11T07:54:21.000000Z\",\n                \"updated_at\": \"2025-01-11T07:54:21.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyyzaj9spc0c5csgcdpe0\",\n                    \"name\": \"Laundry\",\n                    \"description\": \"Laundry\",\n                    \"color\": \"#F06EBA\",\n                    \"created_at\": \"2024-10-20T17:17:54.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:54.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jh77h8v6j19gt7zzn0k3vnqy\",\n                \"date\": \"2025-01-07T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 15000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                \"created_at\": \"2025-01-10T04:28:36.000000Z\",\n                \"updated_at\": \"2025-01-10T04:28:36.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                    \"name\": \"Makanan/Minuman/Snack\",\n                    \"description\": \"Makanan, Minum, Snack\",\n                    \"color\": \"#C2E9BD\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jh77tz87gv9fvt5tgdb4ptcr\",\n                \"date\": \"2025-01-05T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 91000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyyt2g15jg0vba8md0rhf\",\n                \"created_at\": \"2025-01-10T04:33:54.000000Z\",\n                \"updated_at\": \"2025-01-10T04:33:54.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyyt2g15jg0vba8md0rhf\",\n                    \"name\": \"Belanja\",\n                    \"description\": \"Belanja\",\n                    \"color\": \"#007CF0\",\n                    \"created_at\": \"2024-10-20T17:17:54.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:54.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jh77t3p1mjd2nwvtqxag3v2z\",\n                \"date\": \"2025-01-05T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 25000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                \"created_at\": \"2025-01-10T04:33:26.000000Z\",\n                \"updated_at\": \"2025-01-10T04:33:26.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                    \"name\": \"Makanan/Minuman/Snack\",\n                    \"description\": \"Makanan, Minum, Snack\",\n                    \"color\": \"#C2E9BD\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jh77skpzm6ya34bsyknhrtx1\",\n                \"date\": \"2025-01-05T00:00:00.000000Z\",\n                \"description\": \"degan\",\n                \"amount\": 29000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                \"created_at\": \"2025-01-10T04:33:09.000000Z\",\n                \"updated_at\": \"2025-01-10T04:33:09.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                    \"name\": \"Makanan/Minuman/Snack\",\n                    \"description\": \"Makanan, Minum, Snack\",\n                    \"color\": \"#C2E9BD\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jh77s6kyk85e3xcaxhdfznhb\",\n                \"date\": \"2025-01-05T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 27000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                \"created_at\": \"2025-01-10T04:32:56.000000Z\",\n                \"updated_at\": \"2025-01-10T04:32:56.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                    \"name\": \"Makanan/Minuman/Snack\",\n                    \"description\": \"Makanan, Minum, Snack\",\n                    \"color\": \"#C2E9BD\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jgqz7mc49xz4fzf5j7h5ce21\",\n                \"date\": \"2025-01-04T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 45000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                \"created_at\": \"2025-01-04T06:14:55.000000Z\",\n                \"updated_at\": \"2025-01-04T06:14:55.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                    \"name\": \"Makanan/Minuman/Snack\",\n                    \"description\": \"Makanan, Minum, Snack\",\n                    \"color\": \"#C2E9BD\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jgqz7dd5emh7cfbmr8j6f0b9\",\n                \"date\": \"2025-01-04T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 24000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                \"created_at\": \"2025-01-04T06:14:48.000000Z\",\n                \"updated_at\": \"2025-01-04T06:14:48.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                    \"name\": \"Makanan/Minuman/Snack\",\n                    \"description\": \"Makanan, Minum, Snack\",\n                    \"color\": \"#C2E9BD\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jgnm92k50c50r28yr4c2mp1s\",\n                \"date\": \"2025-01-03T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 19000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                \"created_at\": \"2025-01-03T08:24:59.000000Z\",\n                \"updated_at\": \"2025-01-03T08:24:59.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                    \"name\": \"Makanan/Minuman/Snack\",\n                    \"description\": \"Makanan, Minum, Snack\",\n                    \"color\": \"#C2E9BD\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jgncayg9sajf4jtdk6awxjf7\",\n                \"date\": \"2025-01-03T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 10000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                \"created_at\": \"2025-01-03T06:06:12.000000Z\",\n                \"updated_at\": \"2025-01-03T06:06:12.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                    \"name\": \"Makanan/Minuman/Snack\",\n                    \"description\": \"Makanan, Minum, Snack\",\n                    \"color\": \"#C2E9BD\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jgncahn63c5xfjtq3kbtpj1j\",\n                \"date\": \"2025-01-03T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 19000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                \"created_at\": \"2025-01-03T06:05:59.000000Z\",\n                \"updated_at\": \"2025-01-03T06:05:59.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                    \"name\": \"Makanan/Minuman/Snack\",\n                    \"description\": \"Makanan, Minum, Snack\",\n                    \"color\": \"#C2E9BD\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jgn1qkj061mb00ww3z4bx8yp\",\n                \"date\": \"2025-01-03T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 10000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                \"created_at\": \"2025-01-03T03:00:52.000000Z\",\n                \"updated_at\": \"2025-01-03T03:00:52.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                    \"name\": \"Makanan/Minuman/Snack\",\n                    \"description\": \"Makanan, Minum, Snack\",\n                    \"color\": \"#C2E9BD\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jgk29f4jz293kqktv6d2s1px\",\n                \"date\": \"2025-01-02T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 18000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                \"created_at\": \"2025-01-02T08:32:09.000000Z\",\n                \"updated_at\": \"2025-01-02T08:32:09.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                    \"name\": \"Makanan/Minuman/Snack\",\n                    \"description\": \"Makanan, Minum, Snack\",\n                    \"color\": \"#C2E9BD\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jggxnyhz6133ndfgt8abhsxn\",\n                \"date\": \"2025-01-01T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 28000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyyzaj9spc0c5csgcdpe0\",\n                \"created_at\": \"2025-01-01T12:33:06.000000Z\",\n                \"updated_at\": \"2025-01-01T12:33:06.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyyzaj9spc0c5csgcdpe0\",\n                    \"name\": \"Laundry\",\n                    \"description\": \"Laundry\",\n                    \"color\": \"#F06EBA\",\n                    \"created_at\": \"2024-10-20T17:17:54.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:54.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jgg65wb0hfyy467gh0g9jx3m\",\n                \"date\": \"2025-01-01T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 28000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                \"created_at\": \"2025-01-01T05:42:22.000000Z\",\n                \"updated_at\": \"2025-01-01T05:42:22.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                    \"name\": \"Makanan/Minuman/Snack\",\n                    \"description\": \"Makanan, Minum, Snack\",\n                    \"color\": \"#C2E9BD\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jgg65mevz30kyfggrfaehw74\",\n                \"date\": \"2025-01-01T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 35000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                \"created_at\": \"2025-01-01T05:42:14.000000Z\",\n                \"updated_at\": \"2025-01-01T05:42:14.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                    \"name\": \"Makanan/Minuman/Snack\",\n                    \"description\": \"Makanan, Minum, Snack\",\n                    \"color\": \"#C2E9BD\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jgg07thgtmgbc7nrpwrarhy3\",\n                \"date\": \"2025-01-01T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 30000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyy7k87htadysxfgwdepm\",\n                \"created_at\": \"2025-01-01T03:58:35.000000Z\",\n                \"updated_at\": \"2025-01-01T03:58:35.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyy7k87htadysxfgwdepm\",\n                    \"name\": \"Pulsa\",\n                    \"description\": \"Pulsa\",\n                    \"color\": \"#90A8F0\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            },\n            {\n                \"id\": \"01jgf3e3vsgycfw1xvqdet7x3b\",\n                \"date\": \"2025-01-01T00:00:00.000000Z\",\n                \"description\": null,\n                \"amount\": 25000,\n                \"type\": \"expense\",\n                \"transactions_category_id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                \"created_at\": \"2024-12-31T19:35:12.000000Z\",\n                \"updated_at\": \"2024-12-31T19:35:12.000000Z\",\n                \"category\": {\n                    \"id\": \"01janeyxvwds3eqnfvm0bqsgn2\",\n                    \"name\": \"Makanan/Minuman/Snack\",\n                    \"description\": \"Makanan, Minum, Snack\",\n                    \"color\": \"#C2E9BD\",\n                    \"created_at\": \"2024-10-20T17:17:53.000000Z\",\n                    \"updated_at\": \"2024-10-20T17:17:53.000000Z\"\n                }\n            }\n        ]\n    }\n}"
+				},
+				{
+					"name": "Error: invalid or expired link",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/v1/stream-report/:encryptedUrl",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"stream-report",
+								":encryptedUrl"
+							],
+							"variable": [
+								{
+									"key": "encryptedUrl",
+									"value": "eyJpdiI6ImZ0OUxJcENxL2k0MDU2eUJvT016RlE9PSIsInZhbHVlIjoiYWRnaTl0VVprNHRpWlJwd0NucEdKNkh1MmhwY2c1NStwSFVKK1IySkgxa2NXWjhXUmY1eDVBVG5tWnJmK2w5M0hSekJXYysvcVpqbzBDU3lxVUI2aU1LclpvakpVdTA3T1cvaWpFODB6UmdUSFR5VG8rMytUK1BRc3dXT3E1bUpyRkZ0MUMveGw3dDZFbnRiMGhZclUwQ0o1ZkdlRGxVYXJDMURlQ3NuK2Q0PSIsIm1hYyI6IjMxOGRmZDk4MjhjMDBmNWJmYjM1OTE4YzcyYjRjZDZkOWM4ZWVjNTY1Yjk5N2JmY2QwZjc2ZDEwN2Q3OWUwODkiLCJ0YWciOiIifQ==",
+									"description": "Generate url before in '/api/v1/get-streams-url'"
+								}
+							]
+						}
+					},
+					"status": "Not Found",
+					"code": 404,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Host",
+							"value": "127.0.0.1:8000"
+						},
+						{
+							"key": "Connection",
+							"value": "close"
+						},
+						{
+							"key": "X-Powered-By",
+							"value": "PHP/8.2.17"
+						},
+						{
+							"key": "Cache-Control",
+							"value": "no-cache, private"
+						},
+						{
+							"key": "Date",
+							"value": "Thu, 17 Jul 2025 14:31:24 GMT"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						},
+						{
+							"key": "Vary",
+							"value": "Origin"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"success\": false,\n    \"message\": \"Report link is invalid or has expired\"\n}"
 				}
 			]
 		},
@@ -2816,7 +3232,7 @@
 						{
 							"key": "date",
 							"value": "2025-01",
-							"description": "by default all time"
+							"description": "Month as YYYY-MM. Leave out for all time."
 						}
 					],
 					"variable": [
@@ -2825,7 +3241,8 @@
 							"value": "01janf43gzs3d2y241r5pr84cp"
 						}
 					]
-				}
+				},
+				"description": "Download the transaction report of an account as a PDF (`report.pdf`).\n\n- `date` (optional, `YYYY-MM`): the month. Without it the report covers all time.\n- **Final balance** in the PDF is the balance at the end of that month, or the current balance for all time.\n\nOnly works on an account the logged-in user belongs to."
 			},
 			"response": []
 		}

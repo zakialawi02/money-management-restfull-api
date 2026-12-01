@@ -47,6 +47,9 @@ paths:
             properties:
               data:
                 properties:
+                  created_at:
+                    example: "2024-10-20T17:17:52.000000Z"
+                    type: string
                   email:
                     example: john_doe@mail.com
                     type: string
@@ -61,6 +64,9 @@ paths:
                     type: string
                   role:
                     example: user
+                    type: string
+                  updated_at:
+                    example: "2024-10-20T17:17:52.000000Z"
                     type: string
                   username:
                     example: johndoe123
@@ -80,7 +86,7 @@ paths:
                 type: string
             type: object
         "401":
-          description: "Error: credentials not match"
+          description: "Error: credentials not match, or too many failed attempts"
           headers:
             Access-Control-Allow-Origin:
               type: string
@@ -144,7 +150,20 @@ paths:
                 example: false
                 type: boolean
             type: object
-      description: Login
+        "429":
+          description: "Error: too many requests"
+          schema:
+            properties:
+              message:
+                example: Too Many Attempts.
+                type: string
+            type: object
+      description: |-
+        Log in with `id_user` (email or username) and `password`.
+
+        Rate limits:
+        - 10 requests per minute per IP on this route; more returns **429**.
+        - After 5 failed attempts for the same `id_user` from the same IP, login is locked for about a minute and returns **401** with `"message": "Too many login attempts. Please try again in 60 seconds."`.
       operationId: login
       summary: Login
   "/api/auth/logout":
@@ -251,6 +270,9 @@ paths:
             properties:
               data:
                 properties:
+                  created_at:
+                    example: "2024-10-20T17:17:52.000000Z"
+                    type: string
                   email:
                     example: john_doe@mail.com
                     type: string
@@ -266,6 +288,9 @@ paths:
                   role:
                     example:
                     x-nullable: true
+                  updated_at:
+                    example: "2024-10-20T17:17:52.000000Z"
+                    type: string
                   username:
                     example: johndoe123
                     type: string
@@ -402,7 +427,7 @@ paths:
             type: object
       responses:
         "200":
-          description: Success sent
+          description: "Success: link sent if the email is registered"
           headers:
             Access-Control-Allow-Origin:
               type: string
@@ -423,41 +448,10 @@ paths:
           schema:
             properties:
               message:
-                example: Password reset link sent successfully
+                example: If the email is registered, a password reset link has been sent.
                 type: string
               success:
                 example: true
-                type: boolean
-              url_reset:
-                example: "/api/auth/reset-password/?token=KVQyh3lKRUSfOUITkI0vilIBxiReTueesFhQjAVloFOJebOfQKBDb3uYU2i2&email=john_doe@mail.com"
-                type: string
-            type: object
-        "404":
-          description: "Error: User not found"
-          headers:
-            Access-Control-Allow-Origin:
-              type: string
-            Cache-Control:
-              type: string
-            Connection:
-              type: string
-            Date:
-              type: string
-            Host:
-              type: string
-            X-Powered-By:
-              type: string
-            X-RateLimit-Limit:
-              type: string
-            X-RateLimit-Remaining:
-              type: string
-          schema:
-            properties:
-              message:
-                example: User not found
-                type: string
-              success:
-                example: false
                 type: boolean
             type: object
         "422":
@@ -495,7 +489,12 @@ paths:
                 example: false
                 type: boolean
             type: object
-      description: Forgot password Link Send
+      description: |-
+        Send a password reset link to the email address.
+
+        The reset token is only delivered by email; it is not returned in the response. The response is the same whether or not the email is registered, so it cannot be used to check which emails have an account.
+
+        Rate limit: 6 requests per minute.
       operationId: forgotPasswordLinkSend
       summary: Forgot password Link Send
   "/api/auth/reset-password/":
@@ -619,10 +618,16 @@ paths:
       description: Reset password
       operationId: resetPassword
       summary: Reset password
-  "/api/auth/verify-email/{user_id}":
+  "/api/auth/verify-email/{id}/{hash}":
     parameters:
-      - in: path
-        name: user_id
+      - description: User id from the verification link
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Hash from the verification link
+        in: path
+        name: hash
         required: true
         type: string
     get:
@@ -633,7 +638,7 @@ paths:
           name: expires
           type: string
         - in: query
-          name: amp;signature
+          name: signature
           type: string
       responses:
         "200":
@@ -692,7 +697,10 @@ paths:
                 example: false
                 type: boolean
             type: object
-      description: "`/api/auth/verify-email/{id}/{hash}`"
+      description: |-
+        Verify the user's email. Open the signed link from the verification email: `/api/auth/verify-email/{id}/{hash}?expires=...&signature=...`.
+
+        Requires the user's Bearer token.
       operationId: verifyAccount
       summary: Verify account
   "/api/v1/user":
@@ -718,36 +726,39 @@ paths:
               type: string
           schema:
             properties:
-              created_at:
-                example: "2024-10-13T13:40:19.000000Z"
+              data:
+                properties:
+                  created_at:
+                    example: "2024-10-13T13:40:19.000000Z"
+                    type: string
+                  email:
+                    example: john_doe@mail.com
+                    type: string
+                  id:
+                    example: 9d3c62d8-f9a7-4f57-99a2-ee3f480b3be4
+                    type: string
+                  name:
+                    example: John doe
+                    type: string
+                  profile_photo_path:
+                    example: http://127.0.0.1:8000/assets/img/profile/user.png
+                    type: string
+                  role:
+                    example: user
+                    type: string
+                  updated_at:
+                    example: "2024-10-13T14:12:08.000000Z"
+                    type: string
+                  username:
+                    example: johndoe123
+                    type: string
+                type: object
+              message:
+                example: User details
                 type: string
-              deleted_at:
-                example:
-                x-nullable: true
-              email:
-                example: john_doe@mail.com
-                type: string
-              email_verified_at:
-                example: "2024-10-13T14:12:08.000000Z"
-                type: string
-              id:
-                example: 9d3c62d8-f9a7-4f57-99a2-ee3f480b3be4
-                type: string
-              name:
-                example: John doe
-                type: string
-              profile_photo_path:
-                example: "/assets/img/profile/user.png"
-                type: string
-              role:
-                example: user
-                type: string
-              updated_at:
-                example: "2024-10-13T14:12:08.000000Z"
-                type: string
-              username:
-                example: johndoe123
-                type: string
+              success:
+                example: true
+                type: boolean
             type: object
         "401":
           description: "Error: no auth token"
@@ -809,20 +820,29 @@ paths:
                     profile_photo_path: http://localhost:8000/assets/img/profile/admin.png
                     role: admin
                     username: admin
+                    created_at: "2024-10-20T17:17:52.000000Z"
+                    updated_at: "2024-10-20T17:17:52.000000Z"
                   - email: user@mail.com
                     id: 5c896ca1-03c6-42c9-9740-ad9bc43bce62
                     name: Regular User
                     profile_photo_path: http://localhost:8000/assets/img/profile/user.png
                     role: user
                     username: user
+                    created_at: "2024-10-20T17:17:52.000000Z"
+                    updated_at: "2024-10-20T17:17:52.000000Z"
                   - email: writer@mail.com
                     id: 9795f37d-efcf-4cbe-b502-f7bf808aed69
                     name: Writer User
                     profile_photo_path: http://localhost:8000/assets/img/profile/writer.png
                     role: writer
                     username: writer
+                    created_at: "2024-10-20T17:17:52.000000Z"
+                    updated_at: "2024-10-20T17:17:52.000000Z"
                 items:
                   properties:
+                    created_at:
+                      example: "2024-10-20T17:17:52.000000Z"
+                      type: string
                     email:
                       example: admin@mail.com
                       type: string
@@ -837,6 +857,9 @@ paths:
                       type: string
                     role:
                       example: admin
+                      type: string
+                    updated_at:
+                      example: "2024-10-20T17:17:52.000000Z"
                       type: string
                     username:
                       example: admin
@@ -874,7 +897,18 @@ paths:
                 example: false
                 type: boolean
             type: object
-      description: Get Users
+        "403":
+          description: "Error: not an admin"
+          schema:
+            properties:
+              message:
+                example: Forbidden
+                type: string
+              success:
+                example: false
+                type: boolean
+            type: object
+      description: "List all users. **Admin only**: other users get **403**."
       operationId: getUsers
       summary: Get Users
   "/api/v1/users/{id_user}":
@@ -888,7 +922,18 @@ paths:
       responses:
         "200":
           description: ""
-      description: "Get show user "
+        "403":
+          description: "Error: not your profile and not an admin"
+          schema:
+            properties:
+              message:
+                example: Forbidden
+                type: string
+              success:
+                example: false
+                type: boolean
+            type: object
+      description: Show a user. A user can only see their own profile; an admin can see anyone. Otherwise **403**.
       operationId: getShowUser
       summary: "Get show user "
   "/api/v1/accounts":
@@ -926,9 +971,77 @@ paths:
                 type: string
             type: object
       responses:
-        "200":
-          description: ""
-      description: Create account
+        "201":
+          description: "Success: account created"
+          schema:
+            properties:
+              data:
+                properties:
+                  balance:
+                    example: 1000000
+                    type: number
+                  created_at:
+                    example: "2024-10-20T17:20:43.000000Z"
+                    type: string
+                  description:
+                    example: Tabungan Hidup
+                    type: string
+                  id:
+                    example: 01janf43gzs3d2y241r5pr84cp
+                    type: string
+                  name:
+                    example: Pocket 1
+                    type: string
+                  updated_at:
+                    example: "2024-10-20T17:20:43.000000Z"
+                    type: string
+                  users:
+                    example:
+                      - id: 9d3c62d8-f9a7-4f57-99a2-ee3f480b3be4
+                        name: John doe
+                        username: johndoe123
+                        email: john_doe@mail.com
+                        role: user
+                        profile_photo_path: http://127.0.0.1:8000/assets/img/profile/user.png
+                        created_at: "2024-10-20T17:17:52.000000Z"
+                        updated_at: "2024-10-20T17:17:52.000000Z"
+                    items:
+                      properties:
+                        created_at:
+                          example: "2024-10-20T17:17:52.000000Z"
+                          type: string
+                        email:
+                          example: john_doe@mail.com
+                          type: string
+                        id:
+                          example: 9d3c62d8-f9a7-4f57-99a2-ee3f480b3be4
+                          type: string
+                        name:
+                          example: John doe
+                          type: string
+                        profile_photo_path:
+                          example: http://127.0.0.1:8000/assets/img/profile/user.png
+                          type: string
+                        role:
+                          example: user
+                          type: string
+                        updated_at:
+                          example: "2024-10-20T17:17:52.000000Z"
+                          type: string
+                        username:
+                          example: johndoe123
+                          type: string
+                      type: object
+                    type: array
+                type: object
+              message:
+                example: Account created successfully
+                type: string
+              success:
+                example: true
+                type: boolean
+            type: object
+      description: Create an account. `balance` (optional, default 0) is the opening balance; after that the balance only changes through transactions.
       operationId: createAccount
       summary: Create account
   "/api/v1/accounts/{id}":
@@ -949,7 +1062,7 @@ paths:
       responses:
         "200":
           description: ""
-      description: Delete account
+      description: Delete an account the logged-in user belongs to; any other account returns **404**.
       operationId: deleteAccount
       summary: Delete account
     get:
@@ -964,7 +1077,7 @@ paths:
       responses:
         "200":
           description: ""
-      description: Get show account
+      description: Show an account the logged-in user belongs to; any other account returns **404**.
       operationId: getShowAccount
       summary: Get show account
     patch:
@@ -985,7 +1098,7 @@ paths:
       responses:
         "200":
           description: ""
-      description: Update account
+      description: "Update `name` and `description` of an account the logged-in user belongs to (any other account returns **404**). `balance` cannot be changed here: it follows from the opening balance and the transactions."
       operationId: updateAccount
       summary: Update account
   "/api/v1/transactions":
@@ -1268,7 +1381,10 @@ paths:
                     type: number
                 type: object
             type: object
-      description: Get transactions
+      description: |-
+        List the transactions of an account the logged-in user belongs to (any other account returns **404**).
+
+        Query: `account_id` (required), `date` (`YYYY-MM`, optional), `type` (`income`/`expense`, optional), `transactions_category_id` (optional).
       operationId: getTransactions
       summary: Get transactions
     post:
@@ -1385,7 +1501,12 @@ paths:
                     type: string
                 type: object
             type: object
-      description: transactions (Expense)
+      description: |-
+        Create an income or expense transaction.
+
+        - `date` is optional (`YYYY-MM-DD`, default today) and may be in the past.
+        - `description` is optional.
+        - The account's running balance is recomputed in date order, so a back-dated transaction also corrects the `ending_balance` of every later transaction and the account `balance`.
       operationId: transactionsExpense
       summary: transactions (Expense)
   "/api/v1/transactions/{id}":
@@ -1493,7 +1614,7 @@ paths:
                 example: false
                 type: boolean
             type: object
-      description: delete transaction
+      description: Delete a transaction. The account's running balance is recomputed, so the `ending_balance` of every later transaction and the account `balance` stay correct. Deleting the same transaction again returns **404**.
       operationId: deleteTransaction
       summary: delete transaction
   "/api/v1/transactions_category":
@@ -1552,7 +1673,18 @@ paths:
       responses:
         "200":
           description: ""
-      description: Delete transactions_categories
+        "403":
+          description: "Error: not an admin"
+          schema:
+            properties:
+              message:
+                example: Forbidden
+                type: string
+              success:
+                example: false
+                type: boolean
+            type: object
+      description: "Delete a transaction category. Categories are shared by every user, so this is **admin only**: other users get **403**."
       operationId: deleteTransactionsCategories
       summary: Delete transactions_categories
   "/api/v1/get-streams-url":
@@ -1572,10 +1704,10 @@ paths:
               date:
                 example: 2025-01
                 type: string
-              user_id:
-                example: e93333ae-f996-4f96-8c4a-d6acd9d43dea
-                type: string
+                description: Month as YYYY-MM (optional, default current month)
             type: object
+            required:
+              - account_id
       responses:
         "200":
           description: "Success: Get stream.report.url"
@@ -1599,6 +1731,9 @@ paths:
                   encryptedUrl:
                     example: eyJpdiI6ImZ0OUxJcENxL2k0MDU2eUJvT016RlE9PSIsInZhbHVlIjoiYWRnaTl0VVprNHRpWlJwd0NucEdKNkh1MmhwY2c1NStwSFVKK1IySkgxa2NXWjhXUmY1eDVBVG5tWnJmK2w5M0hSekJXYysvcVpqbzBDU3lxVUI2aU1LclpvakpVdTA3T1cvaWpFODB6UmdUSFR5VG8rMytUK1BRc3dXT3E1bUpyRkZ0MUMveGw3dDZFbnRiMGhZclUwQ0o1ZkdlRGxVYXJDMURlQ3NuK2Q0PSIsIm1hYyI6IjMxOGRmZDk4MjhjMDBmNWJmYjM1OTE4YzcyYjRjZDZkOWM4ZWVjNTY1Yjk5N2JmY2QwZjc2ZDEwN2Q3OWUwODkiLCJ0YWciOiIifQ==
                     type: string
+                  expires_at:
+                    example: "2025-01-24T14:31:24+00:00"
+                    type: string
                 type: object
               message:
                 example: Encrypted URL generated successfully
@@ -1607,7 +1742,45 @@ paths:
                 example: true
                 type: boolean
             type: object
-      description: Generate stream.report.url
+        "400":
+          description: "Error: validation"
+          schema:
+            properties:
+              errors:
+                properties:
+                  account_id:
+                    example:
+                      - The account id field is required.
+                    items:
+                      example: The account id field is required.
+                      type: string
+                    type: array
+                type: object
+              message:
+                example: Validation errors
+                type: string
+              success:
+                example: false
+                type: boolean
+            type: object
+        "404":
+          description: "Error: account not found or not yours"
+          schema:
+            properties:
+              message:
+                example: Account not found
+                type: string
+              success:
+                example: false
+                type: boolean
+            type: object
+      description: |-
+        Create a public share link for an account's monthly report.
+
+        - `account_id` (required): an account the logged-in user belongs to; any other account returns **404**.
+        - `date` (optional, `YYYY-MM`): the month of the report. Without it the report shows the current month.
+
+        The owner is taken from the login session (a `user_id` in the body is ignored). The link is valid for 7 days (`expires_at`). Use `encryptedUrl` with `GET /api/v1/stream-report/{encryptedUrl}`.
       operationId: generateStreamReportUrl
       summary: Generate stream.report.url
   "/api/v1/stream-report/{encryptedUrl}":
@@ -1618,25 +1791,9 @@ paths:
         required: true
         type: string
     get:
-      consumes:
-        - application/json
       produces:
         - application/json
-      parameters:
-        - in: body
-          name: body
-          schema:
-            properties:
-              account_id:
-                example: 01janf43gzs3d2y241r5pr84cp
-                type: string
-              date:
-                example: 2025-01
-                type: string
-              user_id:
-                example: e93333ae-f996-4f96-8c4a-d6acd9d43dea
-                type: string
-            type: object
+      parameters: []
       responses:
         "200":
           description: "Success: Get stream.report"
@@ -1674,15 +1831,39 @@ paths:
                       name:
                         example: Pocket 1
                         type: string
+                      opening_balance:
+                        description: Balance when the account was created
+                        example: 0
+                        type: number
+                      pivot:
+                        properties:
+                          account_id:
+                            example: 01janf43gzs3d2y241r5pr84cp
+                            type: string
+                          created_at:
+                            example: "2024-10-20T17:20:43.000000Z"
+                            type: string
+                          updated_at:
+                            example: "2024-10-20T17:20:43.000000Z"
+                            type: string
+                          user_id:
+                            example: e93333ae-f996-4f96-8c4a-d6acd9d43dea
+                            type: string
+                        type: object
                       updated_at:
                         example: "2025-07-17T14:09:26.000000Z"
                         type: string
                     type: object
                   date:
-                    example: "2025-01-17T14:31:24.000000Z"
+                    example: 2025-01
                     type: string
+                    description: Reported month (YYYY-MM)
                   total_amount:
                     properties:
+                      balance_end:
+                        example: 1525000
+                        type: number
+                        description: Account balance at the end of the reported month
                       expense:
                         example: 4721000
                         type: number
@@ -3016,7 +3197,24 @@ paths:
                 example: true
                 type: boolean
             type: object
-      description: Get stream.report
+        "404":
+          description: "Error: invalid or expired link"
+          schema:
+            properties:
+              message:
+                example: Report link is invalid or has expired
+                type: string
+              success:
+                example: false
+                type: boolean
+            type: object
+      description: |-
+        Public monthly report for a share link from `POST /api/v1/get-streams-url`. No login needed.
+
+        - `data.date` is the reported month as `YYYY-MM`.
+        - `data.total_amount.balance_end` is the account balance at the **end of the reported month**. `data.account.balance` is the balance today, so do not use it as the month's balance.
+
+        An invalid or expired link, or one whose account no longer belongs to the user who shared it, returns **404**.
       operationId: getStreamReport
       summary: Get stream.report
   "/api/v1/account/{account_id}/report/download":
@@ -3027,14 +3225,24 @@ paths:
         type: string
     get:
       parameters:
-        - description: by default all time
+        - description: Month as YYYY-MM. Leave out for all time.
           in: query
           name: date
           type: string
       responses:
         "200":
-          description: ""
-      description: export Report
+          description: PDF file (report.pdf)
+          schema:
+            type: file
+      description: |-
+        Download the transaction report of an account as a PDF (`report.pdf`).
+
+        - `date` (optional, `YYYY-MM`): the month. Without it the report covers all time.
+        - **Final balance** in the PDF is the balance at the end of that month, or the current balance for all time.
+
+        Only works on an account the logged-in user belongs to.
       operationId: exportReport
       summary: export Report
+      produces:
+        - application/pdf
 tags: []
