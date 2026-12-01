@@ -46,7 +46,7 @@ class TransactionController extends Controller
             });
 
             if (request('date') && !empty(request('date'))) {
-                $date = \Carbon\Carbon::createFromFormat('Y-m', request('date'));
+                $date = \Carbon\Carbon::createFromFormat('!Y-m', request('date'));
                 $transactions->whereYear('date', $date->format('Y'))->whereMonth('date', $date->format('m'));
             }
 
@@ -155,30 +155,24 @@ class TransactionController extends Controller
                 // Simpan transaksi
                 $transaction = Transaction::create([
                     'date' => $validatedData['date'],
-                    'description' => $validatedData['description'],
+                    'description' => $validatedData['description'] ?? null,
                     'amount' => $validatedData['amount'],
                     'type' => $validatedData['type'],
                     'transactions_category_id' => $validatedData['transactions_category_id'],
                 ]);
 
-                // Hitung saldo akhir
-                $lastBalance = $account->balance;
-                $endingBalance = $validatedData['type'] === 'income'
-                    ? $lastBalance + $validatedData['amount']
-                    : $lastBalance - $validatedData['amount'];
-
                 // Simpan relasi akun-transaksi
                 $accountTransaction = AccountTransaction::create([
                     'date' => $validatedData['date'],
                     'amount' => $validatedData['amount'],
-                    'ending_balance' => $endingBalance,
                     'account_id' => $validatedData['account_id'],
                     'transaction_id' => $transaction->id,
                 ]);
 
-                // Update saldo akun
-                $account->balance = $endingBalance;
-                $account->save();
+                // A back-dated transaction shifts the ending balance of every
+                // later one, so recompute the account's running balance.
+                $account->recalculateBalances();
+                $accountTransaction->refresh();
             });
 
             return response()->json([
@@ -202,13 +196,16 @@ class TransactionController extends Controller
             $accountTransactions = null;
 
             DB::transaction(function () use ($transaction_id, &$transaction, &$accountTransactions) {
-                $transaction = Transaction::findOrFail($transaction_id);
+                // Lock the transaction first so a second concurrent delete waits
+                // here and then finds nothing, instead of adjusting the balance twice.
+                $transaction = Transaction::lockForUpdate()->findOrFail($transaction_id);
                 $accountTransactions = AccountTransaction::where('transaction_id', $transaction->id)->get();
 
                 if ($accountTransactions->isEmpty()) {
                     throw new \Exception('No account transactions found for this transaction');
                 }
 
+                $accounts = [];
                 foreach ($accountTransactions as $accountTransaction) {
                     $account = Auth::user()->accounts()->lockForUpdate()->find($accountTransaction->account_id);
 
@@ -216,17 +213,16 @@ class TransactionController extends Controller
                         throw new \Exception('Unauthorized access to account.');
                     }
 
-                    // Update saldo akun
-                    if ($transaction->type === 'income') {
-                        $account->balance -= $accountTransaction->amount;
-                    } elseif ($transaction->type === 'expense') {
-                        $account->balance += $accountTransaction->amount;
-                    }
-
-                    $account->save();
+                    $accounts[] = $account;
                 }
 
+                AccountTransaction::where('transaction_id', $transaction->id)->delete();
                 $transaction->delete();
+
+                // Rebuild the running balance so later transactions' ending_balance stays right
+                foreach ($accounts as $account) {
+                    $account->recalculateBalances();
+                }
             });
 
             return response()->json([
@@ -334,12 +330,11 @@ class TransactionController extends Controller
                     $query->where('account_id', $account_id);
                 });
 
-            if ($date) {
-                $date = \Carbon\Carbon::createFromFormat('Y-m', $date);
-                $transactions->whereYear('date', $date->format('Y'))->whereMonth('date', $date->format('m'));
-            } else {
-                $transactions->whereYear('date', now()->format('Y'))->whereMonth('date', now()->format('m'));
-            }
+            // No month in the link means the current month
+            $date = $date
+                ? \Carbon\Carbon::createFromFormat('!Y-m', $date)
+                : now()->startOfMonth();
+            $transactions->whereYear('date', $date->format('Y'))->whereMonth('date', $date->format('m'));
 
             $transactions = $transactions->orderBy('date', 'desc')
                 ->orderBy('created_at', 'desc')
@@ -358,13 +353,17 @@ class TransactionController extends Controller
                 'success' => true,
                 'message' => 'Stream report',
                 'data' => [
-                    'date' => $date,
+                    // A plain month, not a timestamp: serialized as UTC, midnight in a
+                    // timezone ahead of UTC would fall in the previous month
+                    'date' => $date->format('Y-m'),
                     'user' => $user,
                     'account' => $account,
                     'total_amount' => [
                         'income' => $totalIncome,
                         'expense' => $totalExpense,
                         'total' => $totalIncome - $totalExpense,
+                        // account.balance is today's balance; this is the balance at the end of the reported month
+                        'balance_end' => $account->balanceAt($date->copy()->endOfMonth()),
                     ],
                     'transactions' => $transactions
                 ]
@@ -393,7 +392,7 @@ class TransactionController extends Controller
                 });
 
             if ($date) {
-                $date = \Carbon\Carbon::createFromFormat('Y-m', $date);
+                $date = \Carbon\Carbon::createFromFormat('!Y-m', $date);
                 $transactions->whereYear('date', $date->format('Y'))->whereMonth('date', $date->format('m'));
             } else {
                 $transactions->whereYear('date', now()->format('Y'))->whereMonth('date', now()->format('m'));

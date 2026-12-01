@@ -4,7 +4,6 @@ namespace App\Console\Commands;
 
 use App\Models\Account;
 use Illuminate\Console\Command;
-use App\Models\AccountTransaction;
 use Illuminate\Support\Facades\DB;
 
 class RecalculateEndingBalances extends Command
@@ -35,33 +34,12 @@ class RecalculateEndingBalances extends Command
 
         foreach ($accounts as $account) {
             DB::transaction(function () use ($account) {
-                $balance = 0;
+                // Starts from the account's opening_balance, so an initial
+                // balance set when the account was created is kept.
+                $account = Account::lockForUpdate()->find($account->id);
+                $account->recalculateBalances();
 
-                $transactions = AccountTransaction::where('account_id', $account->id)
-                    ->join('transactions', 'account_transactions.transaction_id', '=', 'transactions.id')
-                    ->orderBy('account_transactions.date')
-                    ->orderBy('account_transactions.created_at')
-                    ->select('account_transactions.*', 'transactions.type')
-                    ->get();
-
-                foreach ($transactions as $txn) {
-                    $amount = $txn->amount;
-
-                    if ($txn->type === 'income') {
-                        $balance += $amount;
-                    } elseif ($txn->type === 'expense') {
-                        $balance -= $amount;
-                    }
-
-                    $txn->ending_balance = $balance;
-                    $txn->save();
-                }
-
-                // Update latest account balance cache
-                $account->balance = $balance;
-                $account->save();
-
-                $this->info("✔ Updated: {$account->name} (balance: {$balance})");
+                $this->info("✔ Updated: {$account->name} (balance: {$account->balance})");
             });
         }
 

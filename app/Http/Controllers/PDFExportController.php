@@ -23,26 +23,15 @@ class PDFExportController extends Controller
                 });
 
             if ($requestedDate && !empty($requestedDate)) {
-                $date = \Carbon\Carbon::createFromFormat('Y-m', $requestedDate);
+                $date = \Carbon\Carbon::createFromFormat('!Y-m', $requestedDate);
                 $transactions->whereYear('date', $date->year)
                     ->whereMonth('date', $date->month);
             }
 
-            $monthlyEndingBalance = null;
-
-            if ($requestedDate) {
-                $date = \Carbon\Carbon::createFromFormat('Y-m', $requestedDate);
-
-                $lastTxn = \App\Models\AccountTransaction::where('account_id', $accountId)
-                    ->whereYear('date', $date->year)
-                    ->whereMonth('date', $date->month)
-                    ->orderBy('date', 'desc')
-                    ->orderBy('created_at', 'desc')
-                    ->first();
-
-                $monthlyEndingBalance = $lastTxn?->ending_balance;
-            }
-
+            // Balance at the end of the requested month, or the current balance for "All Time"
+            $monthlyEndingBalance = $requestedDate
+                ? $account->balanceAt(\Carbon\Carbon::createFromFormat('!Y-m', $requestedDate)->endOfMonth())
+                : $account->balance;
 
             $transactions = $transactions->orderBy('date', 'asc')
                 ->orderBy('created_at', 'desc')
@@ -55,12 +44,12 @@ class PDFExportController extends Controller
             $data = [
                 'title' => 'Transaction Report on ' . $account->name,
                 'date' => $requestedDate
-                    ? \Carbon\Carbon::createFromFormat('Y-m', $requestedDate)->format('F Y')
+                    ? \Carbon\Carbon::createFromFormat('!Y-m', $requestedDate)->format('F Y')
                     : 'All Time',
                 'pocket' => $account,
                 'total_amount' => [
                     'balance' => $account->balance,
-                    'balance_end' => $monthlyEndingBalance ?? 'N/A',
+                    'balance_end' => $monthlyEndingBalance,
                     'income' => $totalIncome,
                     'expense' => $totalExpense,
                     'total' => $totalIncome - $totalExpense,
