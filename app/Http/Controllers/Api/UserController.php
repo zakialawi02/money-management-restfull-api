@@ -10,8 +10,15 @@ use Illuminate\Http\JsonResponse;
 
 class UserController extends Controller
 {
-    public function index(): JsonResponse
+    public function index(Request $request): JsonResponse
     {
+        if ($request->user()->role !== 'admin') {
+            return response()->json([
+                'success' => false,
+                'message' => 'Forbidden',
+            ], 403);
+        }
+
         $users = User::all();
 
         try {
@@ -28,8 +35,16 @@ class UserController extends Controller
         }
     }
 
-    public function show(string $id): JsonResponse
+    public function show(Request $request, string $id): JsonResponse
     {
+        // Users can only see their own profile; admins can see anyone
+        if ($request->user()->id !== $id && $request->user()->role !== 'admin') {
+            return response()->json([
+                'success' => false,
+                'message' => 'Forbidden',
+            ], 403);
+        }
+
         try {
             $user = User::findOrFail($id);
 

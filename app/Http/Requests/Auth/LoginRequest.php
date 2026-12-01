@@ -64,7 +64,7 @@ class LoginRequest extends FormRequest
         $seconds = RateLimiter::availableIn($this->throttleKey());
 
         throw ValidationException::withMessages([
-            'email' => trans('auth.throttle', [
+            'id_user' => trans('auth.throttle', [
                 'seconds' => $seconds,
                 'minutes' => ceil($seconds / 60),
             ]),
@@ -73,7 +73,9 @@ class LoginRequest extends FormRequest
 
     public function throttleKey(): string
     {
-        return Str::transliterate(Str::lower($this->input('email')) . '|' . $this->ip());
+        // Keyed on the identifier actually used to log in (email or username),
+        // so extra request fields cannot change the key and reset the limit.
+        return Str::transliterate(Str::lower((string) $this->input('id_user')) . '|' . $this->ip());
     }
 
     // Kustomisasi respons untuk validasi yang gagal

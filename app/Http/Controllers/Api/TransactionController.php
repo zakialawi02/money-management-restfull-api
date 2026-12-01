@@ -18,18 +18,32 @@ use App\Http\Resources\TransactionCreateResource;
 
 class TransactionController extends Controller
 {
+    /** How long a shared report link stays valid. */
+    private const SHARE_URL_TTL_DAYS = 7;
+
     public function index(): JsonResponse
     {
         try {
             $transactions = Transaction::with('category');
 
-            if (request('account_id') && !empty(request('account_id'))) {
-                $transactions = $transactions->whereHas('accountTransactions', function ($query) {
-                    $query->where('account_id', request('account_id'));
-                });
-            } else {
-                throw new \Exception('Account ID is required/missing');
+            if (!request('account_id')) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Account ID is required/missing',
+                ], 400);
             }
+
+            // Only list transactions of an account the logged-in user belongs to
+            if (!Auth::user()->accounts()->whereKey(request('account_id'))->exists()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Account not found',
+                ], 404);
+            }
+
+            $transactions = $transactions->whereHas('accountTransactions', function ($query) {
+                $query->where('account_id', request('account_id'));
+            });
 
             if (request('date') && !empty(request('date'))) {
                 $date = \Carbon\Carbon::createFromFormat('Y-m', request('date'));
@@ -236,11 +250,36 @@ class TransactionController extends Controller
 
     public function generateEncryptedShareUrl(Request $request)
     {
+        $validator = Validator::make($request->all(), [
+            'account_id' => 'required|string',
+            'date' => 'nullable|date_format:Y-m',
+        ]);
+
+        if ($validator->fails()) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Validation errors',
+                'errors' => $validator->errors(),
+            ], 400);
+        }
+
+        // A share link can only be made for an account the logged-in user belongs to.
+        // user_id always comes from the session, never from the request body.
+        if (!Auth::user()->accounts()->whereKey($request->account_id)->exists()) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Account not found',
+            ], 404);
+        }
+
         try {
-            $user_id = $request->user_id;
-            $account_id = $request->account_id;
-            $date = $request->date;
-            $data = json_encode(['user_id' => $user_id, 'account_id' => $account_id, 'date' => $date]);
+            $expiresAt = now()->addDays(self::SHARE_URL_TTL_DAYS);
+            $data = json_encode([
+                'user_id' => Auth::id(),
+                'account_id' => $request->account_id,
+                'date' => $request->date,
+                'expires_at' => $expiresAt->timestamp,
+            ]);
             $encrypted = Crypt::encrypt($data);
 
             return response()->json([
@@ -248,27 +287,48 @@ class TransactionController extends Controller
                 'message' => 'Encrypted URL generated successfully',
                 'data' => [
                     'encryptedUrl' => $encrypted,
+                    'expires_at' => $expiresAt->toIso8601String(),
                 ]
             ]);
         } catch (\Throwable $th) {
             return response()->json([
                 'success' => false,
                 'message' => $th->getMessage(),
-            ]);
+            ], 500);
         }
     }
 
     public function streamReportEncrypted(string $encryptedData): JsonResponse
     {
         try {
-            $decrypted = Crypt::decrypt($encryptedData);
-            $data = json_decode($decrypted, true);
+            try {
+                $data = json_decode(Crypt::decrypt($encryptedData), true);
+            } catch (\Illuminate\Contracts\Encryption\DecryptException $e) {
+                $data = null;
+            }
+
+            // Links made before expiry was added have no expires_at and are rejected:
+            // they could have been generated for an account the requester did not own.
+            if (
+                !is_array($data)
+                || empty($data['user_id'])
+                || empty($data['account_id'])
+                || empty($data['expires_at'])
+                || now()->timestamp > (int) $data['expires_at']
+            ) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Report link is invalid or has expired',
+                ], 404);
+            }
+
             $user_id = $data['user_id'];
             $account_id = $data['account_id'];
             $date = $data['date'] ?? null;
 
             $user = User::findOrFail($user_id);
-            $account = Account::findOrFail($account_id);
+            // The account must still belong to the user who shared it
+            $account = $user->accounts()->findOrFail($account_id);
             $transactions = Transaction::with('category')
                 ->whereHas('accountTransactions', function ($query) use ($account_id) {
                     $query->where('account_id', $account_id);
@@ -309,6 +369,11 @@ class TransactionController extends Controller
                     'transactions' => $transactions
                 ]
             ], 200);
+        } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Report link is invalid or has expired',
+            ], 404);
         } catch (\Throwable $th) {
             return response()->json([
                 'success' => false,
