@@ -9,6 +9,7 @@ use App\Models\AccountUser;
 use App\Models\User;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 use App\Http\Resources\AccountResource;
 
@@ -72,12 +73,21 @@ class AccountController extends Controller
         }
 
         try {
-            $request->merge(['balance' => $request->balance ?? 0]);
-            $account = Account::create($request->all());
-            AccountUser::create([
-                'account_id' => $account->id,
-                'user_id' => Auth::id(),
-            ]);
+            $account = DB::transaction(function () use ($request) {
+                $balance = (float) ($request->balance ?? 0);
+
+                $account = new Account($request->only(['name', 'description']));
+                $account->balance = $balance;
+                $account->opening_balance = $balance;
+                $account->save();
+
+                AccountUser::create([
+                    'account_id' => $account->id,
+                    'user_id' => Auth::id(),
+                ]);
+
+                return $account;
+            });
             // $account['user'] = [$account->users];
             return response()->json([
                 'success' => true,

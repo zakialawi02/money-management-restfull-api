@@ -49,12 +49,12 @@ Route::prefix('v1')->as('api.')->group(function () {
             }
         })->name('home');
 
-        Route::apiResource('users', App\Http\Controllers\Api\UserController::class);
+        Route::apiResource('users', App\Http\Controllers\Api\UserController::class)->only(['index', 'show']);
         Route::get('/user', [App\Http\Controllers\Api\UserController::class, 'me'])->name('user');
 
         Route::apiResource('accounts', App\Http\Controllers\Api\AccountController::class);
         Route::apiResource('transactions_category', App\Http\Controllers\Api\TransactionCategoryController::class)->except(['show', 'update']);
-        Route::apiResource('transactions', App\Http\Controllers\Api\TransactionController::class);
+        Route::apiResource('transactions', App\Http\Controllers\Api\TransactionController::class)->only(['index', 'store', 'destroy']);
         Route::get('/account/{accountId}/report/download', [PDFExportController::class, 'exportPDFReport'])->name('account.report.download');
 
         Route::post('/get-streams-url', [TransactionController::class, 'generateEncryptedShareUrl'])->name('stream.report.url');
