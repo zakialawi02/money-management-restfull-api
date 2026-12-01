@@ -83,6 +83,7 @@ class ReportBalanceTest extends TestCase
         $account = $this->seedHistory();
 
         $this->streamReport($account, '2026-03')
+            ->assertJsonPath('data.date', '2026-03')
             ->assertJsonPath('data.total_amount.balance_end', 120)
             ->assertJsonPath('data.account.balance', 130);
 
@@ -96,11 +97,27 @@ class ReportBalanceTest extends TestCase
         Carbon::setTestNow('2026-05-15 10:00:00');
         $account = $this->seedHistory();
 
-        $response = $this->streamReport($account, null)
+        $this->streamReport($account, null)
+            ->assertJsonPath('data.date', '2026-05')
             ->assertJsonPath('data.total_amount.balance_end', 130);
 
-        $this->assertStringStartsWith('2026-05-01', $response->json('data.date'));
         Carbon::setTestNow();
+    }
+
+    public function test_stream_report_month_is_not_shifted_by_app_timezone(): void
+    {
+        config(['app.timezone' => 'Asia/Jakarta']);
+        date_default_timezone_set('Asia/Jakarta');
+
+        try {
+            $account = $this->seedHistory();
+
+            $this->streamReport($account, '2026-03')
+                ->assertJsonPath('data.date', '2026-03')
+                ->assertJsonPath('data.total_amount.balance_end', 120);
+        } finally {
+            date_default_timezone_set('UTC');
+        }
     }
 
     public function test_pdf_report_renders_for_month_without_transactions_and_all_time(): void

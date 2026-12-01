@@ -353,7 +353,9 @@ class TransactionController extends Controller
                 'success' => true,
                 'message' => 'Stream report',
                 'data' => [
-                    'date' => $date,
+                    // A plain month, not a timestamp: serialized as UTC, midnight in a
+                    // timezone ahead of UTC would fall in the previous month
+                    'date' => $date->format('Y-m'),
                     'user' => $user,
                     'account' => $account,
                     'total_amount' => [
